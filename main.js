@@ -1,83 +1,59 @@
 // main.js
 (() => {
-  'use strict';
-
   const menuButton = document.querySelector('.menu-toggle');
-  const navigation = document.querySelector('#nav');
+  const nav = document.querySelector('.site-nav');
 
-  if (menuButton && navigation) {
-    const closeMenu = () => {
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Open navigation');
-      navigation.classList.remove('open');
-    };
-
+  if (menuButton && nav) {
     menuButton.addEventListener('click', () => {
-      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-      navigation.classList.toggle('open', !isOpen);
+      const open = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
-
-    navigation.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeMenu();
-    });
-
-    document.addEventListener('click', (event) => {
-      if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
-    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open menu');
+    }));
   }
 
-  const year = document.querySelector('#year');
-  if (year) year.textContent = String(new Date().getFullYear());
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
-  const form = document.querySelector('#enquiry-form');
-  const status = document.querySelector('#form-status');
+  const form = document.getElementById('enquiry-form');
+  const status = document.getElementById('form-status');
   if (form) {
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-
       const data = new FormData(form);
       const message = [
-        'Hi AbhystraX, I would like to discuss a website project.',
+        'Hello AbhystraX! I would like to discuss a website project.',
         '',
         `Name: ${String(data.get('name') || '').trim()}`,
         `Email: ${String(data.get('email') || '').trim()}`,
-        `Business: ${String(data.get('business') || '').trim() || 'Not provided'}`,
-        `Project type: ${String(data.get('type') || '').trim()}`,
-        `Budget: ${String(data.get('budget') || '').trim()}`,
-        `Project details: ${String(data.get('message') || '').trim()}`
+        `Business: ${String(data.get('business') || 'Not specified').trim()}`,
+        `Project: ${String(data.get('project') || '').trim()}`,
+        `Budget: ${String(data.get('budget') || 'Not specified').trim()}`,
+        `Details: ${String(data.get('message') || '').trim()}`
       ].join('\n');
-
-      const whatsappUrl = `https://wa.me/917287854773?text=${encodeURIComponent(message)}`;
-      if (status) status.textContent = 'Opening WhatsApp. Review your message and tap Send to submit it.';
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      const url = `https://wa.me/917287854773?text=${encodeURIComponent(message)}`;
+      if (status) status.textContent = 'Opening WhatsApp. Please review your message and press send there.';
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
   }
 
-  const revealTargets = document.querySelectorAll(
-    '.intro, .project, .service, .price-card, .studio-art, .studio-copy, .process-grid article, .faq details'
-  );
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          currentObserver.unobserve(entry.target);
+          observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
-
-    revealTargets.forEach((element) => {
-      element.classList.add('reveal');
-      observer.observe(element);
-    });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach(item => observer.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add('is-visible'));
   }
 })();
