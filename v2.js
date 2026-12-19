@@ -56,11 +56,4 @@
   }));
   if (dlg) { dlg.querySelector(".case-close").addEventListener("click", () => dlg.close()); dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); }); }
 
-  // Scroll reveals (content stays visible if GSAP is missing or motion is reduced)
-  addEventListener("load", () => {
-    if (!window.gsap || !window.ScrollTrigger || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-    document.querySelectorAll(".sec-head, .price-card, .faq-list details, .founder, .enquiry, .contact-actions, .site-footer").forEach((el, i) =>
-      gsap.from(el, { y: 30, opacity: 0, duration: .8, ease: "power2.out", delay: (i % 3) * .08, scrollTrigger: { trigger: el, start: "top 92%", once: true } }));
-  });
 })();
