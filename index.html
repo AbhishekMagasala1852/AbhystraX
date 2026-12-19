@@ -1,142 +1,101 @@
-<!DOCTYPE html>
+<!-- index.html -->
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080914">
-  <meta name="description" content="AbhystraX builds modern, responsive and visually distinctive websites with creative design, smooth interactions and thoughtful digital experiences.">
-  <title>AbhystraX® — Creative Website Design &amp; Development Studio</title>
-
+  <meta name="description" content="AbhystraX is an independent creative development studio building thoughtful, responsive websites and digital experiences.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AbhystraX — Digital Experiences Beyond the Ordinary">
+  <meta property="og:description" content="We make the digital feel different. Websites, thoughtful interactions and digital experiences for ambitious businesses.">
+  <title>AbhystraX® — Digital Experiences Beyond the Ordinary</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cinematic.css">
-  <link rel="stylesheet" href="v2.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080914'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='700' text-anchor='middle' fill='%2342d9e8' font-family='sans-serif'%3EAX%3C/text%3E%3C/svg%3E">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="AbhystraX® — Creative Website Design &amp; Development Studio">
-  <meta property="og:description" content="AbhystraX builds modern, responsive and visually distinctive websites with creative design, smooth interactions and thoughtful digital experiences.">
-  <meta name="twitter:card" content="summary">
-  <script defer src="main.js"></script>
-  <script defer src="cinematic.js"></script>
-  <script defer src="v2.js"></script>
+  <script src="main.js" defer></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080914'/%3E%3Ctext x='32' y='43' font-size='29' font-weight='700' text-anchor='middle' fill='%2342d9e8' font-family='sans-serif'%3EAX%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <div class="preloader" aria-hidden="true"><div class="preloader-inner"><div class="preloader-word">ABHYSTRAX</div><div class="preloader-bar"><span></span></div></div></div>
-  <canvas id="fx-canvas" aria-hidden="true"></canvas>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="AbhystraX home">
-      <span class="brand-mark">A<span>X</span></span>
-      <span class="brand-name">ABHYSTRA<span>X</span><small>CREATIVE DEVELOPMENT</small></span>
-    </a>
-
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
-      <span></span><span></span>
-    </button>
-
-    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#studio">Studio</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="AbhystraX home"><span class="brand-mark">A<span>X</span></span><span class="brand-type">ABHYSTRAX<small>CREATIVE DEVELOPMENT</small></span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero section-shell" id="home">
+  <main id="main">
+    <section class="hero wrap" id="home">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> INDEPENDENT DIGITAL STUDIO · INDIA / WORLDWIDE</p>
-        <h1>We make the<br><span class="gradient-text">digital feel</span><br>different<span class="hero-period">.</span></h1>
-        <p class="hero-description">Expressive websites, thoughtful interactions and digital experiences that make ambitious brands impossible to ignore.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#contact">Start a Project <span>↗</span></a>
-          <a class="button button-ghost" href="#work">Explore Our Work <span>↗</span></a>
-        </div>
-        <div class="hero-footnote"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 04</span></div>
+        <p class="eyebrow"><span class="live-dot"></span> INDEPENDENT DIGITAL STUDIO · INDIA / WORLDWIDE</p>
+        <h1>We make the<br><span class="gradient">digital feel</span><br>different<span class="accent">.</span></h1>
+        <p class="hero-lead">Expressive websites, thoughtful interactions and digital experiences that make ambitious brands impossible to ignore.</p>
+        <div class="actions"><a class="button primary" href="#contact">Start a project <span>↗</span></a><a class="button ghost" href="#work">Explore our work <span>↘</span></a></div>
+        <div class="hero-foot"><span>SCROLL TO EXPLORE</span><i></i><span>01 — 04</span></div>
       </div>
-
-      <div class="hero-art" aria-label="Abstract animated violet and cyan digital artwork">
-        <div class="art-orbit orbit-one"></div>
-        <div class="art-orbit orbit-two"></div>
-        <div class="art-orbit orbit-three"></div>
-        <div class="art-core"><span>AX</span></div>
-        <div class="art-glow glow-a"></div>
-        <div class="art-glow glow-b"></div>
-        <div class="art-label label-top">CREATIVE<br>ENERGY / 001</div>
-        <div class="art-label label-bottom">DESIGN × CODE × MOTION</div>
-        <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+      <div class="hero-art" aria-label="Abstract violet and cyan AbhystraX artwork" role="img">
+        <div class="art-halo"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="art-core">AX</div><span class="art-tag tag-top">CREATIVE ENERGY / 001</span><span class="art-tag tag-bottom">DESIGN × CODE × MOTION</span><span class="art-plus plus-a">+</span><span class="art-plus plus-b">+</span>
       </div>
-      <div class="hero-side-note">INDEPENDENT BY DESIGN — BUILT FOR WHAT'S NEXT</div>
+      <span class="hero-side">INDEPENDENT BY DESIGN — BUILT FOR WHAT'S NEXT</span>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Websites</span><span>✦</span><span>Motion</span><span>✦</span><span>Interaction</span><span>✦</span><span>Creative direction</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Websites</span><span>✦</span><span>Motion</span><span>✦</span><span>Interaction</span><span>✦</span><span>Creative direction</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Websites</span><span>✦</span><span>Motion</span><span>✦</span><span>Interaction</span><span>✦</span><span>Creative direction</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Websites</span><span>✦</span><span>Motion</span><span>✦</span><span>Interaction</span><span>✦</span><span>Creative direction</span><span>✦</span><span>Landing pages</span><span>✦</span></div></div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Websites</span><b>✦</b><span>Motion</span><b>✦</b><span>Interaction</span><b>✦</b><span>Creative direction</span><b>✦</b><span>Landing pages</span><b>✦</b><span>Websites</span><b>✦</b><span>Motion</span><b>✦</b><span>Interaction</span><b>✦</b><span>Creative direction</span><b>✦</b><span>Landing pages</span><b>✦</b></div></div>
 
-    <section class="intro section-shell section-pad">
-      <p class="eyebrow">01 / THE APPROACH</p>
-      <div class="intro-content">
-        <h2>Not just another website.<br><span class="muted">A digital first impression</span><br>that stays with people.</h2>
-        <div class="intro-aside">
-          <p>We combine clear strategy, expressive design and purposeful development to help businesses show up with confidence online.</p>
-          <a class="circle-link" href="#studio" aria-label="Discover the studio">↓</a>
-        </div>
+    <section class="intro wrap section-pad"><p class="eyebrow">01 / THE APPROACH</p><div class="intro-row"><h2>Not just another website.<br><span class="muted">A digital first impression</span><br>that stays with people.</h2><div class="intro-aside"><p>We combine clear strategy, expressive design and purposeful development to help businesses show up with confidence online.</p><a class="round-link" href="#studio" aria-label="Discover the studio">↓</a></div></div></section>
+
+    <section class="work wrap section-pad" id="work">
+      <div class="section-head"><div><p class="eyebrow">02 / SELECTED CONCEPTS</p><h2>Ideas in <span class="gradient">motion.</span></h2></div><p class="section-note">A preview of the kind of digital worlds<br>we want to build.</p></div>
+      <div class="projects">
+        <article class="project project-wide"><a class="project-art nova" href="#contact" aria-label="Discuss a project inspired by Nova Form"><span class="art-grid"></span><span class="nova-sun"></span><span class="project-index">CONCEPT / 001</span><span class="nova-title">NOVA<br>FORM<sup>®</sup></span><span class="project-caption">ARCHITECTURE / INTERIORS</span><span class="project-arrow">↗</span></a><div class="project-meta"><div><h3>Nova Form</h3><p>Architecture &amp; interiors · Concept website</p></div><span>01</span></div></article>
+        <article class="project"><a class="project-art object" href="#contact" aria-label="Discuss a project inspired by Object 09"><span class="object-ring"></span><span class="object-block"></span><span class="project-index">CONCEPT / 002</span><span class="object-title">OBJECT<br><i>/ 09</i></span><span class="project-caption">PRODUCT / FURNITURE</span><span class="project-arrow">↗</span></a><div class="project-meta"><div><h3>Object / 09</h3><p>Product &amp; furniture · Concept storefront</p></div><span>02</span></div></article>
+        <article class="project"><a class="project-art echo" href="#contact" aria-label="Discuss a project inspired by Echo House"><span class="echo-rings"></span><span class="project-index">CONCEPT / 003</span><span class="echo-title">ECHO<br>HOUSE<sup>™</sup></span><span class="project-caption">MUSIC / LIFESTYLE</span><span class="project-arrow">↗</span></a><div class="project-meta"><div><h3>Echo House</h3><p>Music &amp; lifestyle · Concept brand site</p></div><span>03</span></div></article>
       </div>
+      <p class="disclaimer">These are self-initiated visual concepts, not commissioned client projects.</p>
     </section>
 
-    <section class="work-section section-shell section-pad" id="work">
-      <div class="section-heading">
-        <div><p class="eyebrow">02 / SELECTED CONCEPTS</p><h2>Ideas in <span class="gradient-text">motion.</span></h2></div>
-        <p class="section-note">A preview of the kind of digital worlds<br>we want to build.</p>
+    <section class="services section-pad" id="services"><div class="wrap"><div class="section-head"><div><p class="eyebrow">03 / WHAT WE DO</p><h2>Built with <span class="gradient">intention.</span></h2></div><p class="section-note">The right mix of creativity<br>and practical thinking.</p></div>
+      <div class="service-list">
+        <article class="service"><span>01</span><div><h3>Website design &amp; development</h3><p>Responsive, custom websites that make your business clear, credible and easy to contact.</p></div><b>↗</b></article>
+        <article class="service"><span>02</span><div><h3>Motion &amp; interaction</h3><p>Purposeful transitions, scroll effects and micro-interactions that bring a page to life.</p></div><b>✳</b></article>
+        <article class="service"><span>03</span><div><h3>Creative direction</h3><p>Visual systems, layout concepts and digital art direction shaped around your brand.</p></div><b>◈</b></article>
+        <article class="service"><span>04</span><div><h3>Landing pages</h3><p>Focused campaign pages designed to explain an offer and guide visitors towards action.</p></div><b>⌁</b></article>
+        <article class="service"><span>05</span><div><h3>Website redesign</h3><p>Refreshing an existing site with a clearer structure, stronger visuals and smoother motion.</p></div><b>↻</b></article>
       </div>
+    </div></section>
 
-      <div class="project-grid">
-        <article class="project-card project-large">
-          <a class="project-visual visual-one" href="#work" data-case="nova" aria-label="Open NOVA FORM concept case study">
-            <div class="visual-grid"></div><div class="visual-sun"></div>
-            <span class="visual-index">CONCEPT / 001</span><span class="visual-word">NOVA<br>FORM<span>®</span></span>
-            <span class="visual-caption">ARCHITECTURE / INTERIORS</span><span class="visual-arrow">↗</span>
-          </a>
-          <div class="project-meta"><div><h3>Nova Form</h3><p>Architecture &amp; interiors · Concept website</p></div><span>01</span></div>
-        </article>
-
-        <article class="project-card project-small">
-          <a class="project-visual visual-two" href="#work" data-case="object" aria-label="Open OBJECT / 09 concept case study">
-            <div class="object-ring"></div><div class="object-block"></div>
-            <span class="visual-index">CONCEPT / 002</span><span class="object-word">OBJECT<br><i>/ 09</i></span>
-            <span class="visual-caption">PRODUCT / FURNITURE</span><span class="visual-arrow">↗</span>
-          </a>
-          <div class="project-meta"><div><h3>Object / 09</h3><p>Product &amp; furniture · Concept storefront</p></div><span>02</span></div>
-        </article>
-
-        <article class="project-card project-small">
-          <a class="project-visual visual-three" href="#work" data-case="echo" aria-label="Open ECHO HOUSE concept case study">
-            <div class="echo-rings"></div><span class="visual-index">CONCEPT / 003</span>
-            <span class="echo-word">ECHO<br>HOUSE<span>™</span></span>
-            <span class="visual-caption">MUSIC / LIFESTYLE</span><span class="visual-arrow">↗</span>
-          </a>
-          <div class="project-meta"><div><h3>Echo House</h3><p>Music &amp; lifestyle · Concept brand site</p></div><span>03</span></div>
-        </article>
-      </div>
-      <p class="concept-disclaimer">These are self-initiated visual concepts, not commissioned client projects.</p>
+    <section class="pricing wrap section-pad" id="pricing"><div class="section-head"><div><p class="eyebrow">04 / PACKAGES</p><h2>Clear <span class="gradient">pricing.</span></h2></div><p class="section-note">Straightforward starting points.<br>Scope agreed before we begin.</p></div>
+      <div class="price-grid">
+        <article class="price-card"><p class="plan-label">01 / ESSENTIAL</p><h3>Starter</h3><p class="price">₹3,000</p><p class="price-desc">For small businesses and individuals getting online.</p><ul><li>One-page business website</li><li>Responsive mobile-friendly design</li><li>Basic visual interactions</li><li>Contact information integration</li><li>WhatsApp contact button</li><li>Basic SEO setup</li></ul><a class="button ghost full-button" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27m%20interested%20in%20the%20Starter%20package%20from%20Rs.%203%2C000.">Discuss Starter ↗</a></article>
+        <article class="price-card featured"><span class="popular">MOST POPULAR</span><p class="plan-label">02 / GROWTH</p><h3>Professional</h3><p class="price">₹5,000</p><p class="price-desc">For businesses ready for a stronger online presence.</p><ul><li>Up to five pages or agreed sections</li><li>Custom website design</li><li>Responsive development</li><li>Enhanced interactions</li><li>WhatsApp integration</li><li>Contact section and basic SEO</li></ul><a class="button primary full-button" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27m%20interested%20in%20the%20Professional%20package%20from%20Rs.%205%2C000.">Discuss Professional ↗</a></article>
+        <article class="price-card"><p class="plan-label">03 / CUSTOM</p><h3>Premium</h3><p class="price">₹8,000<small>+</small></p><p class="price-desc">For projects needing a more customised digital experience.</p><ul><li>Custom multi-page website</li><li>Advanced visual design</li><li>Custom sections and layouts</li><li>More detailed interactions</li><li>Enhanced user experience</li><li>Additional features by scope</li></ul><a class="button ghost full-button" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27d%20like%20to%20discuss%20a%20Premium%20website%20project%20starting%20from%20Rs.%208%2C000.">Discuss Premium ↗</a></article>
+      </div><p class="price-note">Final pricing depends on project scope, content and functionality. Domain, hosting and paid third-party services may be charged separately.</p>
     </section>
 
-    <section class="services-section section-pad" id="services">
-      <div class="section-shell">
-        <div class="section-heading">
-          <div><p class="eyebrow">03 / WHAT WE DO</p><h2>Built with <span class="gradient-text">intention.</span></h2></div>
-          <p class="section-note">The right mix of creativity<br>and practical thinking.</p>
-        </div>
-        <div class="service-list">
-          <article class="service-item"><span class="service-number">01</span><div><h3>Website design & development</h3><p>Responsive, custom websites that make your business clear, credible and easy to contact.</p></div><span class="service-symbol">↗</span></article>
-          <article class="service-item"><span class="service-number">02</span><div><h3>Motion & interaction</h3><p>Purposeful transitions, scroll effects and micro-interactions that bring a page to life.</p></div><span class="service-symbol">✳</span></article>
-          <article class="service-item"><span class="service-number">03</span><div><h3>Creative direction</h3><p>Visual systems, layout concepts and digital art direction shaped around your brand.</p></div><span class="service-symbol">◈</span></article>
-          <article class="service-item"><span class="service-number">04</span><div><h3>Landing pages</h3><p>Focused campaign pages designed to explain an offer and guide visitors towards action.</p></div><span class="service-symbol">⌁</span></article>
-          <article class="service-item"><span class="service-number">05</span><div><h3>Responsive development</h3><p>Mobile-first builds that stay clear and fast from phone to widescreen.</p></div><span class="service-symbol">▦</span></article>
+    <section class="studio wrap section-pad" id="studio"><div class="studio-art"><div class="studio-planet"></div><span class="studio-orbit">IDEAS INTO EXPERIENCES · IDEAS INTO EXPERIENCES ·</span><span class="studio-caption">DESIGN THE UNEXPECTED.</span></div><div class="studio-copy"><p class="eyebrow">05 / THE STUDIO</p><h2>Small studio.<br><span class="gradient">Big imagination.</span></h2><p>AbhystraX is an independent creative development studio focused on building modern, visually distinctive and interactive digital experiences.</p><p>We combine thoughtful design and modern frontend development to help businesses build a stronger online presence.</p><div class="founder"><strong>Founded by Abhishek</strong><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive development</li><li>Creative frontend</li></ul></div><a class="text-link" href="#contact">Let's create something <span>↗</span></a></div></section>
+
+    <section class="process wrap section-pad" id="process"><p class="eyebrow">06 / HOW WE WORK</p><h2>Clear process.<br><span class="muted">No creative guesswork.</span></h2><div class="process-grid"><article><span>01</span><h3>Discover</h3><p>Understand the business, audience, goals and requirements.</p></article><article><span>02</span><h3>Design</h3><p>Shape the visual direction, layout and user experience.</p></article><article><span>03</span><h3>Develop</h3><p>Build the responsive website and implement interactions.</p></article><article><span>04</span><h3>Launch</h3><p>Test, refine and deploy the finished website.</p></article></div></section>
+
+    <section class="faq wrap section-pad" id="faq"><div class="section-head"><div><p class="eyebrow">07 / FAQ</p><h2>Good <span class="gradient">questions.</span></h2></div></div><div class="faq-list">
+      <details><summary>How long does it take to build a website?</summary><p>Timing depends on the size of the project and how quickly content and feedback are provided. A timeline is agreed before work starts.</p></details>
+      <details><summary>Will my website work on mobile?</summary><p>Yes. Responsive layouts are designed for smartphones, tablets and desktop screens.</p></details>
+      <details><summary>What is included in the price?</summary><p>Each package includes the listed design and development work. Additional functionality, domain registration, hosting and paid services may cost extra.</p></details>
+      <details><summary>Can I request changes?</summary><p>Yes. The included revision scope will be agreed in writing before development begins.</p></details>
+      <details><summary>Do you provide domain and hosting?</summary><p>Domain and hosting setup can be discussed. Third-party charges are separate unless explicitly included in the quotation.</p></details>
+      <details><summary>How do I start a project?</summary><p>Send a message through WhatsApp or email with your business details and what you need your website to do.</p></details>
+    </div></section>
+
+    <section class="contact" id="contact"><div class="wrap contact-inner"><p class="eyebrow">08 / HAVE A PROJECT?</p><h2>Let's make<br><span class="gradient">something matter.</span></h2><p class="contact-lead">Tell us what you're building. We'll take it from there.</p><div class="actions"><a class="button light" href="mailto:startupwithabhi@gmail.com?subject=Project%20enquiry%20-%20AbhystraX">Email AbhystraX ↗</a><a class="button primary" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a></div>
+      <form class="enquiry" id="enquiry-form"><div class="form-grid"><label>FULL NAME *<input name="name" autocomplete="name" required></label><label>EMAIL ADDRESS *<input name="email" type="email" autocomplete="email" required></label><label>BUSINESS NAME<input name="business" autocomplete="organization"></label><label>PROJECT TYPE *<select name="type" required><option value="Business website">Business website</option><option value="Landing page">Landing page</option><option value="Portfolio website">Portfolio website</option><option value="E-commerce website">E-commerce website</option><option value="Website redesign">Website redesign</option><option value="Other">Other</option></select></label><label class="wide">APPROXIMATE BUDGET *<select name="budget" required><option value="₹3,000–₹5,000">₹3,000–₹5,000</option><option value="₹5,000–₹8,000">₹5,000–₹8,000</option><option value="₹8,000–₹15,000">₹8,000–₹15,000</option><option value="₹15,000+">₹15,000+</option><option value="Not decided yet">Not decided yet</option></select></label><label class="wide">PROJECT DESCRIPTION *<textarea name="message" rows="4" minlength="10" placeholder="Tell us about your business and what you need" required></textarea></label></div><button class="button primary submit" type="submit">Send enquiry via WhatsApp ↗</button><p class="form-note">Your message will open in WhatsApp for you to review and send. This website does not store your details.</p><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form>
+    </div></section>
+  </main>
+
+  <footer class="footer wrap"><div class="footer-top"><div><a class="footer-brand" href="#home">ABHYSTRA<span>X</span></a><p>Digital Experiences Beyond the Ordinary.</p></div><nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav><div class="footer-contact"><a href="mailto:startupwithabhi@gmail.com">startupwithabhi@gmail.com</a><a href="https://wa.me/917287854773" target="_blank" rel="noopener noreferrer">WhatsApp: +91 72878 54773</a></div></div><p class="copyright">© <span id="year"></span> AbhystraX. All rights reserved.</p></footer>
+  <a class="whatsapp-float" href="https://wa.me/917287854773" target="_blank" rel="noopener noreferrer" aria-label="Chat with AbhystraX on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.4 28.6l6.4-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.1c-2 0-3.9-.5-5.5-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.4 10.4 0 1 1 16 26.3Zm5.7-7.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.5.3-.5c.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.7 5.8 5.1c.8.3 1.4.5 1.9.6.8.2 1.5.2 2.1.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.3-.2-.6-.4Z"/></svg></a>
+</body>
+</html>div><h3>Responsive development</h3><p>Mobile-first builds that stay clear and fast from phone to widescreen.</p></div><span class="service-symbol">▦</span></article>
           <article class="service-item"><span class="service-number">06</span><div><h3>Website redesign</h3><p>Refreshing an existing site with a clearer structure, stronger visuals and smoother motion.</p></div><span class="service-symbol">↻</span></article>
         </div>
       </div>
