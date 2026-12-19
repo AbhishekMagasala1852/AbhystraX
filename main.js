@@ -1,99 +1,41 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".primary-nav");
-  const progress = document.querySelector(".scroll-progress");
-  const cursorGlow = document.querySelector(".cursor-glow");
-  const year = document.querySelector("#year");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* AbhystraX — core UI (no animation library): nav, scroll progress, pointer light, reveals, offscreen pausing */
+(() => {
+  const $ = s => document.querySelector(s), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const year = $("#year"); if (year) year.textContent = new Date().getFullYear();
 
-  if (year) year.textContent = new Date().getFullYear();
+  // Mobile navigation
+  const btn = $(".menu-toggle"), nav = $(".primary-nav");
+  if (btn && nav) {
+    const set = open => { btn.setAttribute("aria-expanded", String(open)); btn.setAttribute("aria-label", open ? "Close navigation" : "Open navigation"); nav.classList.toggle("is-open", open); };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  }
 
-  // Accessible mobile navigation
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-      nav.classList.toggle("is-open", !isOpen);
-    });
+  // Scroll progress: transform only, one rAF-throttled passive listener
+  const bar = $(".scroll-progress"); let tick = false;
+  const upd = () => { tick = false; const h = document.documentElement.scrollHeight - innerHeight; if (bar) bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
 
-    nav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation");
-        nav.classList.remove("is-open");
-      });
-    });
+  // Pointer light (desktop only), transform-based and rAF-throttled
+  const glow = $(".cursor-glow");
+  if (glow && !reduce && matchMedia("(pointer: fine)").matches) {
+    let x = 0, y = 0, p = false;
+    addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; if (!p) { p = true; requestAnimationFrame(() => { p = false; glow.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`; }); } }, { passive: true });
+  }
 
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation");
-        nav.classList.remove("is-open");
-      }
+  if (!("IntersectionObserver" in window)) return; // everything stays visible
+
+  // Reveals: only below-the-fold elements are hidden, so nothing flashes and no JS = fully visible
+  if (!reduce) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".intro-content,.project-card,.service-item,.studio-art,.studio-copy,.process-grid article,.sec-head,.price-card,.faq-list details,.founder,.enquiry,.contact-actions").forEach((el, i) => {
+      if (el.getBoundingClientRect().top < innerHeight * .95) return;
+      el.style.setProperty("--d", `${(i % 4) * .06}s`); el.classList.add("rv"); io.observe(el);
     });
   }
 
-  // Scroll progress indicator
-  const updateProgress = () => {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const amount = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-    if (progress) progress.style.width = `${amount}%`;
-  };
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  updateProgress();
-
-  // Soft pointer light on devices with a fine pointer
-  if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
-    window.addEventListener("pointermove", event => {
-      cursorGlow.style.left = `${event.clientX}px`;
-      cursorGlow.style.top = `${event.clientY}px`;
-    }, { passive: true });
-  }
-
-  // Motion enhancement: GSAP is optional; reveal content immediately if unavailable.
-  const revealTargets = document.querySelectorAll(
-    ".intro-content, .project-card, .service-item, .studio-art, .studio-copy, .process-grid article"
-  );
-
-  if (!reduceMotion && window.gsap) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.from(".hero-copy > *", {
-      y: 24, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power3.out", delay: 0.12
-    });
-
-    gsap.from(".hero-art", {
-      opacity: 0, scale: 0.88, rotate: -8, duration: 1.4, ease: "power3.out", delay: 0.2
-    });
-
-    revealTargets.forEach(element => {
-      gsap.from(element, {
-        y: 35,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power2.out",
-        scrollTrigger: { trigger: element, start: "top 88%", once: true }
-      });
-    });
-
-    gsap.to(".art-orbit", {
-      rotate: "+=360",
-      duration: 65,
-      ease: "none",
-      repeat: -1,
-      transformOrigin: "50% 50%"
-    });
-    gsap.to(".art-core", {
-      y: -12, duration: 3.5, yoyo: true, repeat: -1, ease: "sine.inOut"
-    });
-    gsap.to(".studio-planet", {
-      y: -10, duration: 4, yoyo: true, repeat: -1, ease: "sine.inOut"
-    });
-  } else {
-    revealTargets.forEach(element => {
-      element.style.opacity = "1";
-      element.style.transform = "none";
-    });
-  }
-});
+  // Pause looping decorative animations while offscreen
+  const ps = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle("paused", !en.isIntersecting)));
+  document.querySelectorAll(".hero-art,.studio-art").forEach(el => ps.observe(el));
+})();
