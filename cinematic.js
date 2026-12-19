@@ -1,97 +1,65 @@
-/* AbhystraX — cinematic layer: preloader, reactive particle field, tilt, magnetic buttons */
+/* AbhystraX — cinematic layer, performance-tuned: capped particle field, scroll-aware, pointer effects on capable devices only */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
+  const small = innerWidth < 700;
+  const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
-  // Preloader
+  // Preloader is CSS-timed (never waits for scripts or network); just remove it when finished
   const loader = document.querySelector(".preloader");
-  const hideLoader = () => loader && loader.classList.add("is-done");
-  addEventListener("load", () => setTimeout(hideLoader, reduce ? 0 : 900));
-  setTimeout(hideLoader, 3500); // safety fallback
+  if (loader) { loader.addEventListener("animationend", e => { if (e.animationName === "pl-out") loader.remove(); }); setTimeout(() => loader.remove(), 2500); }
 
-  // Reactive particle field
-  const canvas = document.getElementById("fx-canvas");
-  if (canvas) {
-    const ctx = canvas.getContext("2d");
-    const colors = ["139,92,246", "217,70,239", "34,211,238"];
-    const mouse = { x: -9999, y: -9999 };
-    let w, h, dpr, dots = [];
-
-    const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      w = canvas.width = innerWidth * dpr;
-      h = canvas.height = innerHeight * dpr;
-      canvas.style.width = innerWidth + "px";
-      canvas.style.height = innerHeight + "px";
-      const count = Math.min(110, Math.floor(innerWidth / 14));
-      dots = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35 * dpr, vy: (Math.random() - 0.5) * 0.35 * dpr,
-        r: (Math.random() * 1.6 + 0.6) * dpr,
-        c: colors[Math.floor(Math.random() * colors.length)]
-      }));
+  // Particle field: capped count, 1x pixel ratio, 30fps, idle while scrolling, no resize churn
+  const canvas = document.getElementById("fx-canvas"), ctx = canvas && canvas.getContext && canvas.getContext("2d");
+  if (ctx) {
+    const N = small ? 20 : lowPower ? 36 : 60, LINK = 120 * 120, PULL = 160 * 160, COLORS = ["139,92,246", "217,70,239", "34,211,238"];
+    const m = { x: -9999, y: -9999 }; let W, H, dots = [], last = 0, scrolling = false, st;
+    const init = () => {
+      W = canvas.width = innerWidth; H = canvas.height = innerHeight;
+      dots = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.4 + .7, c: COLORS[(Math.random() * 3) | 0] }));
     };
-
-    const frame = () => {
-      ctx.clearRect(0, 0, w, h);
-      const link = 130 * dpr, pull = 180 * dpr;
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        const dx = mouse.x * dpr - d.x, dy = mouse.y * dpr - d.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < pull) { d.x += dx * 0.012; d.y += dy * 0.012; }
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < N; i++) {
+        const d = dots[i], dx = m.x - d.x, dy = m.y - d.y;
+        if (dx * dx + dy * dy < PULL) { d.x += dx * .012; d.y += dy * .012; }
         d.x += d.vx; d.y += d.vy;
-        if (d.x < 0 || d.x > w) d.vx *= -1;
-        if (d.y < 0 || d.y > h) d.vy *= -1;
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${d.c},.85)`;
-        ctx.arc(d.x, d.y, d.r, 0, 6.283);
-        ctx.fill();
-        for (let j = i + 1; j < dots.length; j++) {
-          const o = dots[j], l = Math.hypot(d.x - o.x, d.y - o.y);
-          if (l < link) {
-            ctx.strokeStyle = `rgba(${d.c},${(1 - l / link) * 0.28})`;
-            ctx.lineWidth = dpr * 0.7;
-            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(o.x, o.y); ctx.stroke();
-          }
+        if (d.x < 0 || d.x > W) d.vx *= -1; if (d.y < 0 || d.y > H) d.vy *= -1;
+        ctx.fillStyle = `rgba(${d.c},.85)`; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.283); ctx.fill();
+        for (let j = i + 1; j < N; j++) {
+          const o = dots[j], ax = d.x - o.x, ay = d.y - o.y, l = ax * ax + ay * ay;
+          if (l < LINK) { ctx.strokeStyle = `rgba(${d.c},${(1 - l / LINK) * .28})`; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(o.x, o.y); ctx.stroke(); }
         }
       }
-      if (!reduce) requestAnimationFrame(frame);
     };
-
-    addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    addEventListener("resize", () => { resize(); if (reduce) frame(); });
-    resize(); frame();
+    init();
+    if (reduce) draw();
+    else {
+      const loop = t => { requestAnimationFrame(loop); if (scrolling || t - last < 33) return; last = t; draw(); };
+      requestAnimationFrame(loop);
+      addEventListener("scroll", () => { scrolling = true; clearTimeout(st); st = setTimeout(() => scrolling = false, 150); }, { passive: true });
+      if (fine) addEventListener("pointermove", e => { m.x = e.clientX; m.y = e.clientY; }, { passive: true });
+    }
+    let rw = innerWidth, rt; // ignore height-only resizes (mobile address bar) to avoid reallocating the canvas while scrolling
+    addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => { init(); if (reduce) draw(); }, 200); });
   }
 
-  if (reduce || !fine) return;
+  if (reduce || !fine || small) return;
 
-  // Hero artwork follows the pointer in 3D
+  // Hero parallax (rAF-throttled)
   const art = document.querySelector(".hero-art");
-  if (art) {
-    addEventListener("pointermove", e => {
-      const x = (e.clientX / innerWidth - 0.5) * 2, y = (e.clientY / innerHeight - 0.5) * 2;
-      art.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translate3d(${x * 10}px,${y * 10}px,0)`;
-    }, { passive: true });
-  }
+  if (art) { let x = 0, y = 0, p = false; addEventListener("pointermove", e => { x = (e.clientX / innerWidth - .5) * 2; y = (e.clientY / innerHeight - .5) * 2; if (!p) { p = true; requestAnimationFrame(() => { p = false; art.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translate3d(${x * 10}px,${y * 10}px,0)`; }); } }, { passive: true }); }
 
-  // 3D tilt on project cards
-  document.querySelectorAll(".project-card").forEach(card => {
-    card.style.transition = "transform .15s ease-out";
-    card.addEventListener("pointermove", e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
-    });
-    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  // Card tilt on the visual (so it doesn't fight the reveal transition)
+  document.querySelectorAll(".project-card .project-visual").forEach(v => {
+    v.style.transition = "transform .15s ease-out";
+    v.addEventListener("pointermove", e => { const r = v.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; v.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; });
+    v.addEventListener("pointerleave", () => { v.style.transform = ""; });
   });
 
   // Magnetic buttons
-  document.querySelectorAll(".button, .nav-contact, .circle-link").forEach(btn => {
-    btn.addEventListener("pointermove", e => {
-      const r = btn.getBoundingClientRect();
-      btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px,${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
-    });
-    btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+  document.querySelectorAll(".button, .nav-contact, .circle-link").forEach(b => {
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
   });
 })();
