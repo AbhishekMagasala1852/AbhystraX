@@ -1,0 +1,32 @@
+/* AbhystraX — cinematic layer (loads after style.css) */
+#fx-canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.75}
+.hero-art{transition:transform .25s ease-out;will-change:transform}
+.project-card{will-change:transform}
+.button,.nav-contact,.circle-link{transition:transform .25s ease-out}
+
+.preloader{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#080914;
+  transition:opacity .7s ease,visibility .7s ease,transform .9s cubic-bezier(.77,0,.18,1)}
+.preloader.is-done{opacity:0;visibility:hidden;transform:translateY(-100%)}
+.preloader-inner{text-align:center;font-family:"Space Grotesk",sans-serif}
+.preloader-word{font-size:clamp(2rem,8vw,4.5rem);font-weight:700;letter-spacing:.08em;
+  background:linear-gradient(90deg,#8b5cf6,#d946ef,#22d3ee,#8b5cf6);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:pl-shift 2s linear infinite}
+.preloader-bar{width:min(260px,60vw);height:2px;margin:1.4rem auto 0;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
+.preloader-bar span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,#8b5cf6,#22d3ee);animation:pl-load 1.1s ease-out forwards}
+@keyframes pl-shift{to{background-position:300% 0}}
+@keyframes pl-load{to{transform:scaleX(1)}}
+
+.marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.1);padding:1rem 0;
+  background:rgba(8,9,20,.55);backdrop-filter:blur(8px)}
+.marquee-track{display:flex;width:max-content;gap:2.5rem;white-space:nowrap;animation:marquee 28s linear infinite;
+  font-family:"Space Grotesk",sans-serif;font-size:clamp(1.1rem,2.6vw,1.8rem);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.marquee-track span:nth-child(3n+1){color:#22d3ee}
+.marquee-track span:nth-child(3n+2){color:#d946ef}
+.marquee-track span:nth-child(3n){color:#a78bfa}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){
+  .marquee-track,.preloader-word,.preloader-bar span{animation:none}
+  .preloader-bar span{transform:none}
+}
