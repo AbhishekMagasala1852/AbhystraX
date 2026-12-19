@@ -1,6 +1,5 @@
 /* AbhystraX 2.0 additions (loads after cinematic.css) */
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.rv{will-change:transform,opacity}
 .eyebrow+h2{margin-top:0}
 .sec-head{margin-bottom:50px}.sec-head h2{font-size:clamp(38px,5vw,62px);letter-spacing:-3px;font-weight:500;margin:0 0 14px;line-height:1.08}
 .sec-head p:not(.eyebrow){color:#85879a;font-size:12px;line-height:1.8;max-width:520px;margin:0}
@@ -24,7 +23,7 @@
 .faq-list details[open] summary:after{transform:rotate(45deg)}
 .faq-list p{color:#9294a8;font-size:12px;line-height:1.9;margin:14px 0 0;max-width:680px}
 .contact-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:46px}
-.enquiry{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;padding:26px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(8,9,20,.45);backdrop-filter:blur(8px)}
+.enquiry{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;padding:26px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(8,9,20,.8)}
 .enquiry label{display:grid;gap:7px;font-size:10px;letter-spacing:1.2px;color:#b0acc4}.enquiry .full{grid-column:1/-1}
 .enquiry input,.enquiry select,.enquiry textarea{font:inherit;font-size:13px;letter-spacing:0;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:13px}
 .enquiry select option{background:#101222}.enquiry textarea{min-height:110px;resize:vertical}
@@ -32,7 +31,7 @@
 .form-status{grid-column:1/-1;font-size:12px;min-height:18px;margin:0;color:var(--cyan)}.form-status.err{color:#ff8fb8}
 .enquiry button{cursor:pointer;border:0;justify-self:start}
 dialog.case{width:min(920px,calc(100% - 28px));max-height:90vh;overflow:auto;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:#0c0e1d;color:var(--text)}
-dialog.case::backdrop{background:rgba(4,5,12,.78);backdrop-filter:blur(6px)}
+dialog.case::backdrop{background:rgba(4,5,12,.88)}
 .case-close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,9,20,.8);color:#fff;font-size:20px;cursor:pointer;z-index:3}
 .case-cover{height:240px;display:grid;align-content:end;padding:28px;font:700 clamp(38px,8vw,72px)/.9 var(--font-display);letter-spacing:-4px;color:#fff}
 .case-cover small{display:block;font:500 9px var(--font-body);letter-spacing:2px;margin-bottom:12px}
