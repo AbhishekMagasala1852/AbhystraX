@@ -5,9 +5,19 @@
   const small = innerWidth < 700;
   const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
-  // Preloader is CSS-timed (never waits for scripts or network); just remove it when finished
+  // Preloader is CSS-timed. When it finishes, mark body.is-loaded so the WhatsApp button enters AFTER the logo intro.
   const loader = document.querySelector(".preloader");
-  if (loader) { loader.addEventListener("animationend", e => { if (e.animationName === "pl-out") loader.remove(); }); setTimeout(() => loader.remove(), 2500); }
+  const markLoaded = () => {
+    if (document.body.classList.contains("is-loaded")) return;
+    document.body.classList.add("is-loaded");
+    if (loader && loader.parentNode) loader.remove();
+  };
+  if (loader) {
+    loader.addEventListener("animationend", e => { if (e.animationName === "pl-out") markLoaded(); });
+    setTimeout(markLoaded, 1600);
+  } else {
+    markLoaded();
+  }
 
   // Particle field: capped count, 1x pixel ratio, 30fps, idle while scrolling, no resize churn
   const canvas = document.getElementById("fx-canvas"), ctx = canvas && canvas.getContext && canvas.getContext("2d");
@@ -42,6 +52,17 @@
     }
     let rw = innerWidth, rt; // ignore height-only resizes (mobile address bar) to avoid reallocating the canvas while scrolling
     addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => { init(); if (reduce) draw(); }, 200); });
+  }
+
+  // Navbar logo click -> quick pop/glow animation on the logo itself
+  const brand = document.getElementById("brand-logo-btn");
+  if (brand) {
+    brand.addEventListener("click", () => {
+      brand.classList.remove("logo-pop");
+      void brand.offsetWidth; // restart animation
+      brand.classList.add("logo-pop");
+      setTimeout(() => brand.classList.remove("logo-pop"), 750);
+    });
   }
 
   if (reduce || !fine || small) return;
