@@ -33,6 +33,9 @@
       if (el.getBoundingClientRect().top < innerHeight * .95) return;
       el.style.setProperty("--d", `${(i % 4) * .06}s`); el.classList.add("rv"); io.observe(el);
     });
+    // Safety net: anything on screen or already scrolled past is always shown (covers fast scrolls and anchor jumps)
+    let st; const sweep = () => document.querySelectorAll(".rv:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .9) { el.classList.add("in"); io.unobserve(el); } });
+    addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(sweep, 120); }, { passive: true });
   }
 
   // Pause looping decorative animations while offscreen
