@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/site.css",
+      "source": "/style.css",
       "headers": [
         {
           "key": "Cache-Control",
@@ -10,7 +10,43 @@
       ]
     },
     {
-      "source": "/app.js",
+      "source": "/cinematic.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/v2.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/main.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/cinematic.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/v2.js",
       "headers": [
         {
           "key": "Cache-Control",
