@@ -12,15 +12,12 @@
   mask-image:radial-gradient(ellipse 46% 50% at 50% 50%,#000 76%,transparent 99%);
   filter:contrast(1.12) saturate(1.18) drop-shadow(0 0 22px rgba(139,92,246,.55));
   animation:pl-in .55s ease both}
-.preloader-word{font-size:clamp(1.75rem,9vw,4.5rem);font-weight:700;letter-spacing:.08em;line-height:1.1;text-align:center;
-  background:linear-gradient(90deg,#8b5cf6,#d946ef,#22d3ee,#8b5cf6);background-size:300% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:pl-shift 1.2s linear 2}
 .preloader-bar{width:min(220px,64vw);height:2px;margin:1.25rem auto 0;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
 .preloader-bar span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
   background:linear-gradient(90deg,#8b5cf6,#22d3ee);animation:pl-load .5s ease-out forwards}
 @keyframes pl-out{to{opacity:0;visibility:hidden;transform:translateY(-100%)}}
-@keyframes pl-shift{to{background-position:300% 0}}
 @keyframes pl-load{to{transform:scaleX(1)}}
+@keyframes pl-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 
 .marquee{overflow:hidden;width:100%;border-block:1px solid rgba(255,255,255,.1);padding:1rem 0;
   background:rgba(8,9,20,.7)}
@@ -61,10 +58,8 @@
   .cursor-glow{display:none}
 }
 
-@keyframes pl-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
-  .marquee-track,.preloader-word,.preloader-bar span,.preloader-logo{animation:none}
+  .marquee-track,.preloader-bar span,.preloader-logo{animation:none}
   .preloader-bar span{transform:none}
 }
