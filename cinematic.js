@@ -5,9 +5,19 @@
   const small = innerWidth < 700;
   const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
-  // Preloader is CSS-timed (never waits for scripts or network); just remove it when finished
+  // Preloader is CSS-timed; when it finishes, mark body.is-loaded so WhatsApp button enters AFTER logo animation
   const loader = document.querySelector(".preloader");
-  if (loader) { loader.addEventListener("animationend", e => { if (e.animationName === "pl-out") loader.remove(); }); setTimeout(() => loader.remove(), 2500); }
+  const markLoaded = () => {
+    if (document.body.classList.contains("is-loaded")) return;
+    document.body.classList.add("is-loaded");
+    if (loader && loader.parentNode) loader.remove();
+  };
+  if (loader) {
+    loader.addEventListener("animationend", e => { if (e.animationName === "pl-out") markLoaded(); });
+    setTimeout(markLoaded, 1500);
+  } else {
+    markLoaded();
+  }
 
   // Particle field: capped count, 1x pixel ratio, 30fps, idle while scrolling, no resize churn
   const canvas = document.getElementById("fx-canvas"), ctx = canvas && canvas.getContext && canvas.getContext("2d");
@@ -42,6 +52,47 @@
     }
     let rw = innerWidth, rt; // ignore height-only resizes (mobile address bar) to avoid reallocating the canvas while scrolling
     addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => { init(); if (reduce) draw(); }, 200); });
+  }
+
+  // ============================================================
+  // Navbar logo click -> animated cosmic logo showcase
+  // ============================================================
+  const brandBtn = document.getElementById("brand-logo-btn");
+  const logoReveal = document.getElementById("logo-reveal");
+  if (brandBtn && logoReveal) {
+    const openLogo = e => {
+      if (e) e.preventDefault();
+      logoReveal.classList.add("open");
+      logoReveal.setAttribute("aria-hidden", "false");
+
+      // Replay image animation each time
+      const imgWrap = logoReveal.querySelector(".logo-reveal-img-wrap");
+      if (imgWrap) {
+        imgWrap.style.animation = "none";
+        void imgWrap.offsetWidth;
+        imgWrap.style.animation = "";
+      }
+
+      brandBtn.classList.add("pulse");
+      setTimeout(() => brandBtn.classList.remove("pulse"), 700);
+
+      if (!reduce) {
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { window.scrollTo(0, 0); }
+      }
+    };
+
+    const closeLogo = () => {
+      logoReveal.classList.remove("open");
+      logoReveal.setAttribute("aria-hidden", "true");
+    };
+
+    brandBtn.addEventListener("click", openLogo);
+    logoReveal.querySelectorAll("[data-close-logo]").forEach(el => {
+      el.addEventListener("click", closeLogo);
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && logoReveal.classList.contains("open")) closeLogo();
+    });
   }
 
   if (reduce || !fine || small) return;
