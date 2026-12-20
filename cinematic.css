@@ -3,26 +3,24 @@
 .hero-art{transition:transform .25s ease-out}
 .button,.nav-contact,.circle-link{transition:transform .25s ease-out}
 
-.preloader{pointer-events:none;animation:pl-out .45s ease .65s forwards;position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#080914;
+.preloader{pointer-events:none;animation:pl-out .45s ease .55s forwards;position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#080914;
   transition:opacity .7s ease,visibility .7s ease,transform .9s cubic-bezier(.77,0,.18,1)}
 .preloader.is-done{opacity:0;visibility:hidden;transform:translateY(-100%)}
 .preloader-inner{width:100%;max-width:420px;margin:0 auto;padding:0 24px;text-align:center;font-family:"Space Grotesk",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.preloader-logo{width:min(330px,84vw);height:auto;display:block;margin:0 auto;
+.preloader-logo{width:min(320px,82vw);height:auto;display:block;margin:0 auto;
   -webkit-mask-image:radial-gradient(ellipse 46% 50% at 50% 50%,#000 76%,transparent 99%);
   mask-image:radial-gradient(ellipse 46% 50% at 50% 50%,#000 76%,transparent 99%);
-  filter:contrast(1.12) saturate(1.18) drop-shadow(0 0 24px rgba(139,92,246,.65)) drop-shadow(0 0 40px rgba(34,211,238,.35));
-  animation:pl-in .6s cubic-bezier(.2,.8,.2,1) both, pl-breathe 1.8s ease-in-out .2s infinite}
+  filter:contrast(1.12) saturate(1.18) drop-shadow(0 0 22px rgba(139,92,246,.55));
+  animation:pl-in .55s ease both}
 .preloader-word{font-size:clamp(1.75rem,9vw,4.5rem);font-weight:700;letter-spacing:.08em;line-height:1.1;text-align:center;
   background:linear-gradient(90deg,#8b5cf6,#d946ef,#22d3ee,#8b5cf6);background-size:300% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:pl-shift 1.2s linear 2}
-.preloader-bar{width:min(240px,64vw);height:2px;margin:1.35rem auto 0;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
+.preloader-bar{width:min(220px,64vw);height:2px;margin:1.25rem auto 0;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
 .preloader-bar span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
-  background:linear-gradient(90deg,#8b5cf6,#d946ef,#22d3ee);animation:pl-load .55s cubic-bezier(.2,.8,.2,1) forwards}
+  background:linear-gradient(90deg,#8b5cf6,#22d3ee);animation:pl-load .5s ease-out forwards}
 @keyframes pl-out{to{opacity:0;visibility:hidden;transform:translateY(-100%)}}
 @keyframes pl-shift{to{background-position:300% 0}}
 @keyframes pl-load{to{transform:scaleX(1)}}
-@keyframes pl-in{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
-@keyframes pl-breathe{0%,100%{transform:scale(1);filter:contrast(1.12) saturate(1.18) drop-shadow(0 0 22px rgba(139,92,246,.6)) drop-shadow(0 0 36px rgba(34,211,238,.3))}50%{transform:scale(1.035);filter:contrast(1.16) saturate(1.28) drop-shadow(0 0 34px rgba(139,92,246,.9)) drop-shadow(0 0 54px rgba(34,211,238,.55))}}
 
 .marquee{overflow:hidden;width:100%;border-block:1px solid rgba(255,255,255,.1);padding:1rem 0;
   background:rgba(8,9,20,.7)}
@@ -56,12 +54,14 @@
 /* Mobile preloader: aligned + different exit animation type */
 @media(max-width:650px){
   @keyframes pl-out{to{opacity:0;visibility:hidden;transform:translateY(-28px) scale(.96)}}
-  .preloader{animation:pl-out .5s cubic-bezier(.2,.8,.2,1) .65s forwards}
-  .preloader-logo{width:min(270px,82vw)}
+  .preloader{animation:pl-out .5s cubic-bezier(.2,.8,.2,1) .55s forwards}
+  .preloader-logo{width:min(260px,80vw)}
   .art-orbit,.art-core,.studio-planet{animation:none;will-change:auto}
   .art-orbit{transform:rotate(var(--r))}
   .cursor-glow{display:none}
 }
+
+@keyframes pl-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
