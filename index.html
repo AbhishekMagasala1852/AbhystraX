@@ -4,25 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080914">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://abhystrax.vercel.app/">
   <meta name="description" content="AbhystraX builds modern, responsive and visually distinctive websites with creative design, smooth interactions and thoughtful digital experiences.">
   <title>AbhystraX® — Creative Website Design &amp; Development Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cinematic.css">
-  <link rel="stylesheet" href="v2.css">
+  <link rel="stylesheet" href="site.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080914'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='700' text-anchor='middle' fill='%2342d9e8' font-family='sans-serif'%3EAX%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AbhystraX® — Creative Website Design &amp; Development Studio">
   <meta property="og:description" content="AbhystraX builds modern, responsive and visually distinctive websites with creative design, smooth interactions and thoughtful digital experiences.">
-  <meta name="twitter:card" content="summary">
-  <script defer src="main.js"></script>
-  <script defer src="cinematic.js"></script>
-  <script defer src="v2.js"></script>
+  <meta property="og:url" content="https://abhystrax.vercel.app/">
+  <meta property="og:site_name" content="AbhystraX">
+  <meta property="og:image" content="https://abhystrax.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AbhystraX — Digital Experiences Beyond the Ordinary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://abhystrax.vercel.app/og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AbhystraX","url":"https://abhystrax.vercel.app/","description":"Independent creative development studio building modern, responsive websites.","email":"startupwithabhi@gmail.com","telephone":"+917287854773","areaServed":"IN","founder":{"@type":"Person","name":"Abhishek"}}</script>
+  <script defer src="app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="preloader" aria-hidden="true"><div class="preloader-inner"><div class="preloader-word">ABHYSTRAX</div><div class="preloader-bar"><span></span></div></div></div>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -41,14 +47,14 @@
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
-      <a href="#studio">Studio</a>
       <a href="#pricing">Pricing</a>
+      <a href="#studio">Studio</a>
       <a href="#faq">FAQ</a>
       <a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero section-shell" id="home">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span> INDEPENDENT DIGITAL STUDIO · INDIA / WORLDWIDE</p>
@@ -61,7 +67,7 @@
         <div class="hero-footnote"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 04</span></div>
       </div>
 
-      <div class="hero-art" aria-label="Abstract animated violet and cyan digital artwork">
+      <div class="hero-art-wrap"><div class="hero-art" role="img" aria-label="Abstract animated violet and cyan digital artwork">
         <div class="art-orbit orbit-one"></div>
         <div class="art-orbit orbit-two"></div>
         <div class="art-orbit orbit-three"></div>
@@ -71,13 +77,13 @@
         <div class="art-label label-top">CREATIVE<br>ENERGY / 001</div>
         <div class="art-label label-bottom">DESIGN × CODE × MOTION</div>
         <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
-      </div>
+      </div></div>
       <div class="hero-side-note">INDEPENDENT BY DESIGN — BUILT FOR WHAT'S NEXT</div>
     </section>
 
     <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Websites</span><span>✦</span><span>Motion</span><span>✦</span><span>Interaction</span><span>✦</span><span>Creative direction</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Websites</span><span>✦</span><span>Motion</span><span>✦</span><span>Interaction</span><span>✦</span><span>Creative direction</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Websites</span><span>✦</span><span>Motion</span><span>✦</span><span>Interaction</span><span>✦</span><span>Creative direction</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Websites</span><span>✦</span><span>Motion</span><span>✦</span><span>Interaction</span><span>✦</span><span>Creative direction</span><span>✦</span><span>Landing pages</span><span>✦</span></div></div>
 
-    <section class="intro section-shell section-pad">
+    <section class="intro section-shell section-pad" id="approach">
       <p class="eyebrow">01 / THE APPROACH</p>
       <div class="intro-content">
         <h2>Not just another website.<br><span class="muted">A digital first impression</span><br>that stays with people.</h2>
@@ -91,7 +97,7 @@
     <section class="work-section section-shell section-pad" id="work">
       <div class="section-heading">
         <div><p class="eyebrow">02 / SELECTED CONCEPTS</p><h2>Ideas in <span class="gradient-text">motion.</span></h2></div>
-        <p class="section-note">A preview of the kind of digital worlds<br>we want to build.</p>
+        <p class="section-note">A preview of the kind of digital worlds we want to build.</p>
       </div>
 
       <div class="project-grid">
@@ -102,6 +108,8 @@
             <span class="visual-caption">ARCHITECTURE / INTERIORS</span><span class="visual-arrow">↗</span>
           </a>
           <div class="project-meta"><div><h3>Nova Form</h3><p>Architecture &amp; interiors · Concept website</p></div><span>01</span></div>
+          <ul class="tags" aria-label="Concept features"><li>Landing page</li><li>Project gallery</li><li>Enquiry flow</li></ul>
+          <button class="case-open" type="button" data-case="nova">View case study <span aria-hidden="true">↗</span></button>
         </article>
 
         <article class="project-card project-small">
@@ -111,6 +119,8 @@
             <span class="visual-caption">PRODUCT / FURNITURE</span><span class="visual-arrow">↗</span>
           </a>
           <div class="project-meta"><div><h3>Object / 09</h3><p>Product &amp; furniture · Concept storefront</p></div><span>02</span></div>
+          <ul class="tags" aria-label="Concept features"><li>Storefront</li><li>Product pages</li><li>Filters</li></ul>
+          <button class="case-open" type="button" data-case="object">View case study <span aria-hidden="true">↗</span></button>
         </article>
 
         <article class="project-card project-small">
@@ -120,6 +130,8 @@
             <span class="visual-caption">MUSIC / LIFESTYLE</span><span class="visual-arrow">↗</span>
           </a>
           <div class="project-meta"><div><h3>Echo House</h3><p>Music &amp; lifestyle · Concept brand site</p></div><span>03</span></div>
+          <ul class="tags" aria-label="Concept features"><li>Brand site</li><li>Events</li><li>Sign-up</li></ul>
+          <button class="case-open" type="button" data-case="echo">View case study <span aria-hidden="true">↗</span></button>
         </article>
       </div>
       <p class="concept-disclaimer">These are self-initiated visual concepts, not commissioned client projects.</p>
@@ -129,7 +141,7 @@
       <div class="section-shell">
         <div class="section-heading">
           <div><p class="eyebrow">03 / WHAT WE DO</p><h2>Built with <span class="gradient-text">intention.</span></h2></div>
-          <p class="section-note">The right mix of creativity<br>and practical thinking.</p>
+          <p class="section-note">The right mix of creativity and practical thinking.</p>
         </div>
         <div class="service-list">
           <article class="service-item"><span class="service-number">01</span><div><h3>Website design & development</h3><p>Responsive, custom websites that make your business clear, credible and easy to contact.</p></div><span class="service-symbol">↗</span></article>
@@ -164,7 +176,7 @@
       </div>
     </section>
 
-    <section class="process-section section-shell section-pad">
+    <section class="process-section section-shell section-pad" id="process">
       <p class="eyebrow">06 / HOW WE WORK</p>
       <h2>Clear process.<br><span class="muted">No creative guesswork.</span></h2>
       <div class="process-grid">
@@ -199,14 +211,4 @@
           <label>BUSINESS NAME<input name="business" autocomplete="organization"></label>
           <label>PROJECT TYPE *<select name="type" required><option>Business website</option><option>Landing page</option><option>Portfolio website</option><option>E-commerce website</option><option>Website redesign</option><option>Other</option></select></label>
           <label class="full">APPROXIMATE BUDGET *<select name="budget" required><option>₹3,000–₹5,000</option><option>₹5,000–₹8,000</option><option>₹8,000–₹15,000</option><option>₹15,000+</option><option>Not decided yet</option></select></label>
-          <label class="full">PROJECT DESCRIPTION *<textarea name="message" required minlength="10" placeholder="Tell us about your business and what you need"></textarea></label>
-          <button class="button button-primary" type="submit">Send via WhatsApp <span>↗</span></button>
-          <p class="form-note">Submitting opens WhatsApp with your details pre-filled. Nothing is stored or emailed by this website.</p>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
-        </div>
-      <div class="contact-orb" aria-hidden="true"></div>
-    </section>
-  </main>
-  <footer class="site-footer section-shell"><div class="footer-grid"><div><strong class="footer-brand">ABHYSTRA<span class="accent-x">X</span></strong><p>Digital Experiences Beyond the Ordinary.</p></div><nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav><div class="footer-contact"><a href="mailto:startupwithabhi@gmail.com">startupwithabhi@gmail.com</a><a href="https://wa.me/917287854773" target="_blank" rel="noopener">WhatsApp: +91 72878 54773</a></div></div><p class="footer-copy">© <span id="year"></span> AbhystraX. All rights reserved.</p></footer>
-  <a class="wa-float" href="https://wa.me/917287854773" target="_blank" rel="noopener" aria-label="Chat with AbhystraX on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="currentColor"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.500 5.800 1.500C23 28.500 28.600 22.900 28.600 16S23 3 16 3zm0 22.600c-1.900 0-3.700-.5-5.200-1.500l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10 10 0 0 1-1.500-5.300C5.400 9
+          <label class="full">PROJECT DESCRIPTION *<textarea name="message" required minlength="10" placeholder="Tell us about your b
