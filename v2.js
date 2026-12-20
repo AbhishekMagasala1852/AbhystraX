@@ -1,9 +1,32 @@
-/* AbhystraX 2.0 — case studies, WhatsApp enquiry form, scroll reveals */
+/* AbhystraX 2.0 — case studies, WhatsApp enquiry form, logo reveal */
 (() => {
   const WA = "917287854773";
   const form = document.getElementById("enquiry"), status = document.getElementById("form-status");
 
-  // Enquiry form: validates, then opens a pre-filled WhatsApp chat (no backend, nothing is stored)
+  // Logo click -> cosmic reveal animation
+  const brand = document.getElementById("brandTrigger");
+  const logoReveal = document.getElementById("logoReveal");
+  let revealTimer;
+  if (brand && logoReveal) {
+    brand.addEventListener("click", e => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      logoReveal.classList.remove("is-active");
+      void logoReveal.offsetWidth; // restart animation
+      logoReveal.classList.add("is-active");
+      clearTimeout(revealTimer);
+      revealTimer = setTimeout(() => logoReveal.classList.remove("is-active"), 2400);
+    });
+    logoReveal.addEventListener("click", () => {
+      clearTimeout(revealTimer);
+      logoReveal.classList.remove("is-active");
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") logoReveal.classList.remove("is-active");
+    });
+  }
+
+  // Enquiry form: validates, then opens a pre-filled WhatsApp chat
   if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
