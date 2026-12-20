@@ -55,18 +55,19 @@ dialog.case[open]{animation:caseIn .4s cubic-bezier(.2,.8,.2,1)}@keyframes caseI
 .footer-brand{font:700 16px var(--font-display);letter-spacing:1.5px}.site-footer p{color:#85879a;font-size:11px;margin:10px 0 0}
 .site-footer nav,.footer-contact{display:grid;gap:10px;align-content:start;font-size:12px;color:#b6b6c7}.site-footer a:hover{color:#fff}
 .site-footer .footer-copy{margin-top:40px;font-size:10px;color:#66687a}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#1fa855;box-shadow:0 8px 28px rgba(0,0,0,.4);transition:transform .25s}
-.wa-float:hover{transform:scale(1.1) translateY(-2px)}
-@media(max-width:650px){.footer-grid{grid-template-columns:1fr}.wa-float{right:14px;bottom:14px;width:50px;height:50px}}
-@media(prefers-reduced-motion:reduce){dialog.case[open]{animation:none}.wa-float{transition:none}}
+@media(max-width:650px){.footer-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){dialog.case[open]{animation:none}}
 
 /* ============================================================
-   FIXES: fixed navbar, mobile hero alignment, WhatsApp float
+   FIXES: brand mark, fixed navbar, mobile hero, animated WA
    ============================================================ */
 html, body { max-width: 100%; overflow-x: hidden; }
 @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 
-/* Keep navbar fixed while scrolling */
+/* Keep AX side-by-side inside brand mark */
+.brand-mark { display: flex; align-items: center; justify-content: center; }
+
+/* Fixed navbar while scrolling */
 .site-header {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -116,55 +117,87 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .hero-side-note { display: none; }
 }
 
-/* WhatsApp float: fixed bottom-right, proper icon, animated */
+/* ============================================================
+   WHATSAPP FLOAT — official icon + pulse rings + bounce/glow
+   ============================================================ */
 .wa-float {
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
-  bottom: max(18px, env(safe-area-inset-bottom));
-  z-index: 95;
-  width: 54px;
-  height: 54px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 999;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: #fff;
-  background: linear-gradient(135deg, #25d366, #128c7e);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
-  transition: transform .25s ease, box-shadow .25s ease;
-  animation: wa-bob 3s ease-in-out infinite;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  box-shadow: 0 10px 28px rgba(37, 211, 102, .45), 0 4px 12px rgba(0, 0, 0, .45);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
+  animation: wa-glow 2.6s ease-in-out infinite;
+  isolation: isolate;
 }
-.wa-float svg { position: relative; z-index: 1; }
-.wa-float::before {
+.wa-float svg {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 30px;
+  height: 30px;
+  animation: wa-icon-bounce 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .25));
+}
+.wa-float::before,
+.wa-float::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
   border: 2px solid rgba(37, 211, 102, .65);
-  animation: wa-pulse 2.2s ease-out infinite;
   pointer-events: none;
+  z-index: 1;
+  animation: wa-pulse 2.4s ease-out infinite;
+}
+.wa-float::after {
+  animation-delay: 1.2s;
 }
 .wa-float:hover {
-  transform: scale(1.1) translateY(-2px);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .55);
+  transform: scale(1.12) translateY(-3px);
+  box-shadow: 0 16px 40px rgba(37, 211, 102, .65), 0 6px 16px rgba(0, 0, 0, .5);
 }
-.wa-float:active { transform: scale(.96); }
-@keyframes wa-bob {
-  0%, 100% { margin-bottom: 0; }
-  50% { margin-bottom: 6px; }
+.wa-float:active {
+  transform: scale(.95);
+}
+@keyframes wa-glow {
+  0%, 100% {
+    box-shadow: 0 10px 28px rgba(37, 211, 102, .45), 0 4px 12px rgba(0, 0, 0, .45);
+  }
+  50% {
+    box-shadow: 0 14px 36px rgba(37, 211, 102, .75), 0 0 0 10px rgba(37, 211, 102, 0);
+  }
 }
 @keyframes wa-pulse {
   0% { transform: scale(1); opacity: .85; }
-  100% { transform: scale(1.65); opacity: 0; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes wa-icon-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(6deg); }
 }
 @media (max-width: 650px) {
   .wa-float {
     right: max(14px, env(safe-area-inset-right));
     bottom: max(16px, env(safe-area-inset-bottom));
-    width: 50px;
-    height: 50px;
+    width: 54px;
+    height: 54px;
+  }
+  .wa-float svg {
+    width: 28px;
+    height: 28px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wa-float, .wa-float::before { animation: none; }
+  .wa-float, .wa-float::before, .wa-float::after, .wa-float svg {
+    animation: none;
+  }
   .wa-float { transition: none; }
 }
