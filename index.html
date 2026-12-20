@@ -35,8 +35,10 @@
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="AbhystraX home">
-      <img class="brand-logo" src="file_00000000415882118087fab5d2471753.png" alt="AbhystraX">
+    <a class="brand" id="brandTrigger" href="#home" aria-label="AbhystraX home — click to animate logo">
+      <img class="brand-logo" src="file_00000000415882118087fab5d2471753.png" alt="AbhystraX logo">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-name">ABHYSTRA<span class="accent-x">X</span><small>CREATIVE DEVELOPMENT</small></span>
     </a>
 
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
@@ -219,20 +221,19 @@
     <div id="case-body"></div>
   </dialog>
 
+  <!-- Click-logo cosmic reveal animation overlay -->
+  <div class="logo-reveal" id="logoReveal" aria-hidden="true">
+    <div class="logo-reveal-inner">
+      <div class="logo-reveal-rings" aria-hidden="true"></div>
+      <img class="logo-reveal-img" src="file_00000000415882118087fab5d2471753.png" alt="AbhystraX">
+      <div class="logo-reveal-text">ABHYSTRA<span>X</span><small>CREATIVE DEVELOPMENT</small></div>
+    </div>
+  </div>
+
   <footer class="site-footer section-shell">
     <div class="footer-grid">
       <div>
         <img class="footer-logo" src="file_00000000415882118087fab5d2471753.png" alt="AbhystraX">
         <p>Digital Experiences Beyond the Ordinary.</p>
       </div>
-      <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
-      <div class="footer-contact"><a href="mailto:startupwithabhi@gmail.com">startupwithabhi@gmail.com</a><a href="https://wa.me/917287854773" target="_blank" rel="noopener">WhatsApp: +91 72878 54773</a></div>
-    </div>
-    <p class="footer-copy">© <span id="year"></span> AbhystraX. All rights reserved.</p>
-  </footer>
-
-  <a class="wa-float" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" aria-label="Chat with AbhystraX on WhatsApp">
-    <img class="wa-icon" src="file_0000000015ec82118075bb600863b333.png" alt="WhatsApp">
-  </a>
-</body>
-</html>
+      <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#studio">Studio</a><a href="#contact">Contact</a></
