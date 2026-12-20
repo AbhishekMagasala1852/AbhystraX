@@ -5,20 +5,9 @@
   const small = innerWidth < 700;
   const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
-  // 5-second intro: CSS-timed (never depends on the network). JS only drives the counter, Skip and the hand-off to the hero entrance.
-  const root = document.documentElement, loader = document.getElementById("preloader");
-  const go = () => root.classList.add("hero-go");
-  if (!loader || reduce) { if (loader) loader.remove(); go(); }
-  else {
-    const pct = document.getElementById("pl-pct"), st = document.getElementById("pl-status"), words = ["Initialising", "Composing visuals", "Tuning motion", "Ready"], t0 = performance.now();
-    let ended = false;
-    const iv = setInterval(() => { const p = Math.min(1, Math.max(0, (performance.now() - t0 - 200) / 4700)); pct.textContent = Math.round(p * 100) + "%"; st.textContent = words[Math.min(3, (p * 4) | 0)]; }, 60);
-    const end = () => { if (ended) return; ended = true; clearInterval(iv); loader.classList.add("is-done"); go(); setTimeout(() => loader.remove(), 700); };
-    loader.addEventListener("animationend", e => { if (e.animationName === "pl-out" && !ended) { ended = true; clearInterval(iv); go(); loader.remove(); } });
-    loader.querySelector(".pl-skip").addEventListener("click", end);
-    addEventListener("keydown", e => { if (e.key === "Escape") end(); });
-    setTimeout(end, 6500); // failsafe
-  }
+  // Preloader is CSS-timed (never waits for scripts or network); just remove it when finished
+  const loader = document.querySelector(".preloader");
+  if (loader) { loader.addEventListener("animationend", e => { if (e.animationName === "pl-out") loader.remove(); }); setTimeout(() => loader.remove(), 2500); }
 
   // Particle field: capped count, 1x pixel ratio, 30fps, idle while scrolling, no resize churn
   const canvas = document.getElementById("fx-canvas"), ctx = canvas && canvas.getContext && canvas.getContext("2d");
