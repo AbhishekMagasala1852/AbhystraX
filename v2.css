@@ -59,75 +59,31 @@ dialog.case[open]{animation:caseIn .4s cubic-bezier(.2,.8,.2,1)}@keyframes caseI
 @media(prefers-reduced-motion:reduce){dialog.case[open]{animation:none}}
 
 /* ============================================================
-   BRAND LOCKUP (COSMIC LOGO + NAME BESIDE IT)
+   BRAND LOGO, FIXED NAVBAR, MOBILE HERO, COSMIC WHATSAPP
    ============================================================ */
 html, body { max-width: 100%; overflow-x: hidden; }
 @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 
+/* Header & Footer Logo — masks out white cloudy corners seamlessly */
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  text-decoration: none;
-  position: relative;
-  z-index: 5;
-}
-.brand-emblem {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
-  overflow: hidden;
-  border: 1px solid rgba(168, 139, 250, .55);
-  box-shadow: 0 0 18px rgba(139, 92, 246, .5), inset 0 0 12px rgba(34, 211, 238, .25);
-  background: #080914;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
-}
-.brand-logo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
-  transform: scale(1.3);
-  filter: contrast(1.15) saturate(1.25);
-  display: block;
-}
-.brand-emblem::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(8, 9, 20, .25) 0%, rgba(8, 9, 20, 0) 45%, rgba(8, 9, 20, .55) 100%);
-  pointer-events: none;
-}
-.brand:hover .brand-emblem,
-.brand.pulse .brand-emblem {
-  transform: scale(1.07) rotate(-2deg);
-  box-shadow: 0 0 26px rgba(34, 211, 238, .75), 0 0 40px rgba(139, 92, 246, .55);
-}
-.brand-text {
   display: flex;
-  flex-direction: column;
-  line-height: 1;
+  align-items: center;
+  gap: 0;
 }
-.brand-name {
-  font: 700 15px var(--font-display);
-  letter-spacing: 1.8px;
-  color: #fff;
-  white-space: nowrap;
-}
-.brand-name span { color: var(--cyan); }
-.brand-sub {
+.brand-logo {
+  height: 62px;
+  width: auto;
+  max-width: 260px;
+  object-fit: contain;
   display: block;
-  margin-top: 4px;
-  color: #8a8da3;
-  font: 500 7.5px var(--font-body);
-  letter-spacing: 2.1px;
-  white-space: nowrap;
+  -webkit-mask-image: radial-gradient(ellipse 46% 50% at 50% 50%, #000 76%, transparent 99%);
+  mask-image: radial-gradient(ellipse 46% 50% at 50% 50%, #000 76%, transparent 99%);
+  filter: contrast(1.12) saturate(1.18) drop-shadow(0 0 14px rgba(139, 92, 246, .5));
+  transition: filter .3s ease;
 }
-
+.brand:hover .brand-logo {
+  filter: contrast(1.15) saturate(1.25) drop-shadow(0 0 22px rgba(34, 211, 238, .65));
+}
 .footer-logo {
   height: 52px;
   width: auto;
@@ -140,9 +96,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
   filter: contrast(1.1) saturate(1.15) drop-shadow(0 0 12px rgba(139, 92, 246, .4));
 }
 
-/* ============================================================
-   FIXED NAVBAR & MOBILE HERO
-   ============================================================ */
+/* Keep navbar fixed while scrolling */
 .site-header {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -159,10 +113,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 @media (max-width: 650px) {
   html { scroll-padding-top: 80px; }
   .site-header { height: 70px; padding: 0 16px; }
-  .brand { gap: 9px; }
-  .brand-emblem { width: 42px; height: 42px; border-radius: 11px; }
-  .brand-name { font-size: 13.5px; letter-spacing: 1.5px; }
-  .brand-sub { font-size: 6.5px; letter-spacing: 1.8px; margin-top: 3px; }
+  .brand-logo { height: 50px; max-width: 200px; }
   .primary-nav {
     max-height: calc(100vh - 70px);
     overflow-y: auto;
@@ -198,142 +149,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 
 /* ============================================================
-   LOGO REVEAL MODAL (opens when clicking navbar logo)
-   ============================================================ */
-.logo-reveal {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .35s ease, visibility .35s ease;
-}
-.logo-reveal.open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-.logo-reveal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 45%, rgba(35, 20, 75, .88), rgba(6, 7, 16, .96) 70%);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-.logo-reveal-card {
-  position: relative;
-  z-index: 2;
-  width: min(760px, 94vw);
-  padding: 26px 22px 22px;
-  border: 1px solid rgba(168, 139, 250, .35);
-  border-radius: 22px;
-  background: linear-gradient(160deg, rgba(16, 18, 34, .92), rgba(8, 9, 20, .96));
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .7), 0 0 60px rgba(139, 92, 246, .22);
-  text-align: center;
-  transform: scale(.86) translateY(22px);
-  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
-}
-.logo-reveal.open .logo-reveal-card { transform: none; }
-.logo-reveal-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .25);
-  background: rgba(255, 255, 255, .06);
-  color: #fff;
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-  z-index: 5;
-  transition: transform .2s, background .2s;
-}
-.logo-reveal-close:hover {
-  background: rgba(255, 255, 255, .16);
-  transform: rotate(90deg);
-}
-.logo-reveal-frame {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: 14px 8px 10px;
-  overflow: hidden;
-  border-radius: 16px;
-}
-.logo-reveal-img-wrap {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  animation: lr-pop .7s cubic-bezier(.2, .85, .25, 1) both, lr-float 3.8s ease-in-out .7s infinite;
-}
-.logo-reveal-img {
-  width: 100%;
-  max-width: 620px;
-  height: auto;
-  display: block;
-  border-radius: 14px;
-  -webkit-mask-image: radial-gradient(ellipse 46% 50% at 50% 50%, #000 74%, transparent 99%);
-  mask-image: radial-gradient(ellipse 46% 50% at 50% 50%, #000 74%, transparent 99%);
-  filter: contrast(1.12) saturate(1.2) drop-shadow(0 0 28px rgba(139, 92, 246, .65)) drop-shadow(0 0 46px rgba(34, 211, 238, .35));
-}
-.lr-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(168, 139, 250, .45);
-  pointer-events: none;
-  z-index: 1;
-}
-.lr-one {
-  width: 86%;
-  aspect-ratio: 1;
-  animation: lr-spin 18s linear infinite;
-  border-style: dashed;
-  opacity: .45;
-}
-.lr-two {
-  width: 104%;
-  aspect-ratio: 1;
-  animation: lr-spin-rev 24s linear infinite;
-  border-color: rgba(34, 211, 238, .3);
-  opacity: .4;
-}
-.logo-reveal-caption { margin-top: 6px; }
-.logo-reveal-caption strong {
-  display: block;
-  font: 700 20px var(--font-display);
-  letter-spacing: 3px;
-  color: #fff;
-}
-.logo-reveal-caption strong span { color: var(--cyan); }
-.logo-reveal-caption small {
-  display: block;
-  margin-top: 7px;
-  color: #989bb2;
-  font-size: 9px;
-  letter-spacing: 2.2px;
-  line-height: 1.6;
-}
-@keyframes lr-pop {
-  from { opacity: 0; transform: scale(.72) translateY(16px); filter: blur(6px); }
-  to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
-}
-@keyframes lr-float {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-6px) scale(1.015); }
-}
-@keyframes lr-spin { to { transform: rotate(360deg); } }
-@keyframes lr-spin-rev { to { transform: rotate(-360deg); } }
-
-/* ============================================================
-   COSMIC WHATSAPP FLOAT — DELAYED UNTIL AFTER LOGO INTRO
+   COSMIC WHATSAPP FLOAT BUTTON (image #2 + neon pulse rings)
    ============================================================ */
 .wa-float {
   position: fixed;
@@ -349,24 +165,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
   border: 1px solid rgba(168, 139, 250, .55);
   box-shadow: 0 0 22px rgba(139, 92, 246, .65), 0 0 38px rgba(34, 211, 238, .3);
   transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
+  animation: wa-glow 2.6s ease-in-out infinite;
   isolation: isolate;
-
-  /* Hidden during preloader / logo animation */
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(26px) scale(.65);
 }
-body.is-loaded .wa-float {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: none;
-  animation: wa-enter .65s cubic-bezier(.2, .8, .2, 1) both, wa-glow 2.6s ease-in-out .7s infinite;
-}
-body.is-loaded .wa-float::before { animation: wa-pulse 2.4s ease-out .8s infinite; }
-body.is-loaded .wa-float::after { animation: wa-pulse 2.4s ease-out 2s infinite; }
-
 .wa-icon {
   width: 100%;
   height: 100%;
@@ -387,10 +188,11 @@ body.is-loaded .wa-float::after { animation: wa-pulse 2.4s ease-out 2s infinite;
   border: 2px solid rgba(168, 139, 250, .7);
   pointer-events: none;
   z-index: -1;
-  opacity: 0;
+  animation: wa-pulse 2.4s ease-out infinite;
 }
 .wa-float::after {
   border-color: rgba(34, 211, 238, .55);
+  animation-delay: 1.2s;
 }
 .wa-float:hover {
   transform: scale(1.1) translateY(-3px);
@@ -399,22 +201,21 @@ body.is-loaded .wa-float::after { animation: wa-pulse 2.4s ease-out 2s infinite;
 .wa-float:hover .wa-icon {
   transform: scale(1.12) rotate(5deg);
 }
-.wa-float:active { transform: scale(.95); }
-
-@keyframes wa-enter {
-  0% { opacity: 0; transform: translateY(26px) scale(.65); }
-  70% { opacity: 1; transform: translateY(-4px) scale(1.06); }
-  100% { opacity: 1; transform: none; }
+.wa-float:active {
+  transform: scale(.95);
 }
 @keyframes wa-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, .6), 0 0 34px rgba(34, 211, 238, .25); }
-  50% { box-shadow: 0 0 30px rgba(139, 92, 246, .9), 0 0 48px rgba(34, 211, 238, .5); }
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, .6), 0 0 34px rgba(34, 211, 238, .25);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(139, 92, 246, .9), 0 0 48px rgba(34, 211, 238, .5);
+  }
 }
 @keyframes wa-pulse {
   0% { transform: scale(1); opacity: .85; }
   100% { transform: scale(1.78); opacity: 0; }
 }
-
 @media (max-width: 650px) {
   .wa-float {
     right: max(14px, env(safe-area-inset-right));
@@ -422,19 +223,10 @@ body.is-loaded .wa-float::after { animation: wa-pulse 2.4s ease-out 2s infinite;
     width: 58px;
     height: 58px;
   }
-  .logo-reveal-card { padding: 22px 14px 18px; }
-  .logo-reveal-caption strong { font-size: 16px; letter-spacing: 2.4px; }
-  .logo-reveal-caption small { font-size: 8px; letter-spacing: 1.5px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .wa-float, .wa-float::before, .wa-float::after, .wa-icon,
-  .logo-reveal-img-wrap, .lr-ring {
+  .wa-float, .wa-float::before, .wa-float::after, .wa-icon {
     animation: none;
   }
-  .wa-float, .wa-icon, .logo-reveal-card {
-    transition: none;
-  }
-  body:not(.is-loaded) .wa-float { opacity: 0; }
-  body.is-loaded .wa-float { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+  .wa-float, .wa-icon { transition: none; }
 }
