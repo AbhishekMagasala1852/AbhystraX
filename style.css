@@ -21,7 +21,7 @@ button { font: inherit; }
 .cursor-glow { position: fixed; width: 300px; height: 300px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle,rgba(120,75,255,.10),transparent 68%); transform: translate(-50%,-50%); }
 .section-shell { width: min(1180px, calc(100% - 64px)); margin-inline: auto; position: relative; z-index: 1; }
 .section-pad { padding-top: 130px; padding-bottom: 130px; }
-.site-header { height: 86px; padding: 0 max(32px,calc((100vw - 1180px)/2)); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.07); position: absolute; top: 0; left: 0; right: 0; z-index: 50; background: rgba(8,9,20,.92); }
+.site-header { height: 86px; padding: 0 max(32px,calc((100vw - 1180px)/2)); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.07); position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(8,9,20,.92); }
 .brand { display: flex; align-items: center; gap: 11px; }
 .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 11px; font: 700 17px var(--font-display); letter-spacing: -2px; }
 .brand-mark span,.brand-name>span,.accent-x { color: var(--cyan); }
