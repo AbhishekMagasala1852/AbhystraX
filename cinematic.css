@@ -3,21 +3,21 @@
 .hero-art{transition:transform .25s ease-out}
 .button,.nav-contact,.circle-link{transition:transform .25s ease-out}
 
-.preloader{pointer-events:none;animation:pl-out .45s ease .55s forwards;position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#080914;
+.preloader{pointer-events:none;animation:pl-out .45s ease .55s forwards;position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#080914;
   transition:opacity .7s ease,visibility .7s ease,transform .9s cubic-bezier(.77,0,.18,1)}
 .preloader.is-done{opacity:0;visibility:hidden;transform:translateY(-100%)}
-.preloader-inner{text-align:center;font-family:"Space Grotesk",sans-serif}
-.preloader-word{font-size:clamp(2rem,8vw,4.5rem);font-weight:700;letter-spacing:.08em;
+.preloader-inner{width:100%;max-width:320px;margin:0 auto;padding:0 24px;text-align:center;font-family:"Space Grotesk",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.preloader-word{font-size:clamp(1.75rem,9vw,4.5rem);font-weight:700;letter-spacing:.08em;line-height:1.1;text-align:center;
   background:linear-gradient(90deg,#8b5cf6,#d946ef,#22d3ee,#8b5cf6);background-size:300% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:pl-shift 1.2s linear 2}
-.preloader-bar{width:min(260px,60vw);height:2px;margin:1.4rem auto 0;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
+.preloader-bar{width:min(220px,64vw);height:2px;margin:1.25rem auto 0;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
 .preloader-bar span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
   background:linear-gradient(90deg,#8b5cf6,#22d3ee);animation:pl-load .5s ease-out forwards}
 @keyframes pl-out{to{opacity:0;visibility:hidden;transform:translateY(-100%)}}
 @keyframes pl-shift{to{background-position:300% 0}}
 @keyframes pl-load{to{transform:scaleX(1)}}
 
-.marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.1);padding:1rem 0;
+.marquee{overflow:hidden;width:100%;border-block:1px solid rgba(255,255,255,.1);padding:1rem 0;
   background:rgba(8,9,20,.7)}
 .marquee-track{display:flex;width:max-content;gap:2.5rem;white-space:nowrap;animation:marquee 28s linear infinite;
   font-family:"Space Grotesk",sans-serif;font-size:clamp(1.1rem,2.6vw,1.8rem);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
@@ -25,11 +25,6 @@
 .marquee-track span:nth-child(3n+2){color:#d946ef}
 .marquee-track span:nth-child(3n){color:#a78bfa}
 @keyframes marquee{to{transform:translateX(-50%)}}
-
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}
-  .marquee-track,.preloader-word,.preloader-bar span{animation:none}
-  .preloader-bar span{transform:none}
-}
 
 /* GSAP-free motion: CSS animations + IntersectionObserver reveals */
 .hero-copy>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) .45s backwards}
@@ -50,4 +45,20 @@
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .scroll-progress{will-change:transform}
-@media(max-width:650px){.art-orbit,.art-core,.studio-planet{animation:none;will-change:auto}.art-orbit{transform:rotate(var(--r))}.cursor-glow{display:none}}
+
+/* Mobile preloader: aligned + different exit animation type */
+@media(max-width:650px){
+  @keyframes pl-out{to{opacity:0;visibility:hidden;transform:translateY(-28px) scale(.96)}}
+  .preloader{animation:pl-out .5s cubic-bezier(.2,.8,.2,1) .55s forwards}
+  .preloader-word{animation:pl-shift 1.2s linear 2, pl-in .5s ease both}
+  @keyframes pl-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .art-orbit,.art-core,.studio-planet{animation:none;will-change:auto}
+  .art-orbit{transform:rotate(var(--r))}
+  .cursor-glow{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .marquee-track,.preloader-word,.preloader-bar span{animation:none}
+  .preloader-bar span{transform:none}
+}
