@@ -200,6 +200,30 @@
   if (!reducedMotion) hero.classList.add("is-animating");
   else draw(startTime);
 
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousScrollBehavior;
+
+    stop();
+    inView = true;
+    startTime = performance.now();
+    reducedMotion = motionPreference.matches;
+    hero.classList.remove("is-animating");
+    void hero.offsetWidth;
+    if (reducedMotion) {
+      draw(startTime);
+      return;
+    }
+    hero.classList.add("is-animating");
+    start();
+  });
+
   if ("IntersectionObserver" in window) {
     // Stop painting once the hero leaves view; restart when it returns.
     const observer = new IntersectionObserver(([entry]) => {

@@ -7,6 +7,22 @@
   <meta name="description" content="AbhystraX designs distinctive websites, develops intelligent AI-powered applications and builds practical software solutions for businesses.">
   <title>AbhystraX — Creative Development &amp; AI Solutions</title>
   <link rel="canonical" href="https://abhystrax.vercel.app/">
+  <script>
+    const navigationEntry = performance.getEntriesByType("navigation")[0];
+    if (navigationEntry && (navigationEntry.type === "reload" || navigationEntry.type === "back_forward")) {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+      window.addEventListener("pageshow", () => {
+        const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = "auto";
+        window.scrollTo(0, 0);
+        document.documentElement.style.scrollBehavior = previousScrollBehavior;
+      }, { once: true });
+      window.addEventListener("pagehide", () => {
+        if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+      });
+    }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +41,7 @@
   <meta name="twitter:image" content="https://abhystrax.vercel.app/assets/brand/abhystrax-logo.webp">
   <script defer src="main.js"></script>
   <script defer src="v2.js?v=20261221"></script>
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=20261222-reload-intro"></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
