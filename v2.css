@@ -325,8 +325,17 @@ body.is-loaded .wa-float::after { animation: wa-pulse 2.4s ease-out 2.5s infinit
   object-fit: cover;
   transition: transform .6s cubic-bezier(.2,.8,.2,1);
 }
+.work-section .project-visual::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg,rgba(8,9,20,.48),rgba(8,9,20,0) 32%,rgba(8,9,20,0) 68%,rgba(8,9,20,.56));
+  content: "";
+  pointer-events: none;
+}
 .work-section .project-card:hover .project-image { transform: scale(1.035); }
 .project-jarvis { background: radial-gradient(ellipse at 50% 45%, #27204e, #111326 74%) !important; }
+.project-jarvis .project-image { object-position: center 20%; }
 .project-fingerprint { background: radial-gradient(ellipse at 50% 45%, #183844, #101622 74%) !important; }
 .project-maya { background: radial-gradient(ellipse at 50% 45%, #422346, #151223 74%) !important; }
 .project-sales { background: radial-gradient(ellipse at 50% 45%, #173b43, #111725 74%) !important; }
@@ -415,7 +424,6 @@ body.is-loaded .wa-float::after { animation: wa-pulse 2.4s ease-out 2.5s infinit
 .project-card-cta span { color: var(--cyan); font-size: 15px; transition: transform .2s ease; }
 .project-open:hover .project-card-cta { color: #fff; }
 .project-open:hover .project-card-cta span { transform: translateX(3px); }
-.project-preview-label { color: #f0eff9; }
 .project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .project-filter {
   flex: 0 0 auto;
