@@ -24,24 +24,26 @@
   <script defer src="v2.js"></script>
 </head>
 <body>
-  <div class="preloader is-active" aria-hidden="false">
-    <button class="preloader-close" type="button" aria-label="Close loading animation">×</button>
+  <dialog class="preloader is-active" aria-labelledby="preloader-title">
+    <div class="preloader-aurora" aria-hidden="true"></div>
+    <button class="preloader-close" type="button" aria-label="Close loading animation" autofocus>×</button>
     <div class="preloader-inner">
-      <img class="preloader-logo" src="file_00000000415882118087fab5d2471753.png" alt="AbhystraX">
-      <p class="preloader-name" aria-label="AbhystraX"><span class="preloader-first-letter" aria-hidden="true">A</span><span aria-hidden="true">BHYSTraX</span></p>
+      <span class="preloader-logo-frame"><img class="preloader-logo" src="file_00000000415882118087fab5d2471753.png" alt=""></span>
+      <p class="preloader-name" id="preloader-title"><span class="preloader-first-letter" aria-hidden="true">A</span><span aria-hidden="true">BHYSTraX</span></p>
       <p class="preloader-tagline">DIGITAL EXPERIENCES BEYOND THE ORDINARY</p>
-      <div class="preloader-bar"><span></span></div>
+      <p class="preloader-status">Preparing your experience</p>
+      <div class="preloader-ready-indicator" aria-hidden="true"><span></span></div>
     </div>
-  </div>
+  </dialog>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#home" id="brand-logo-btn" aria-label="AbhystraX home">
+    <button class="brand" type="button" id="brand-logo-btn" aria-label="View the AbhystraX logo" aria-haspopup="dialog" aria-controls="logo-preview-dialog">
       <span class="brand-emblem" aria-hidden="true"><img class="brand-logo" src="file_00000000415882118087fab5d2471753.png" alt=""></span>
       <span class="brand-copy" aria-hidden="true">DIGITAL<br>STUDIO</span>
-    </a>
+    </button>
 
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
       <span></span><span></span>
@@ -122,43 +124,94 @@
 
       <div class="project-grid">
         <article class="project-card">
-          <div class="project-visual project-jarvis">
-            <img class="project-image" src="assets/projects/jarvis-illustration.svg" alt="Illustrative JARVIS voice-assistant artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
-            <span class="visual-index">PROJECT 01</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">AI / VOICE TECHNOLOGY</span>
-          </div>
-          <div class="project-meta"><div><p class="project-category">AI &amp; VOICE TECHNOLOGY</p><h3>JARVIS</h3><p>An interactive AI voice assistant combining speech recognition, LLM-powered responses, audio visualisation and browser-based voice interaction.</p></div></div>
-          <p class="project-status status-ongoing">Ongoing</p>
-          <ul class="project-tags" aria-label="Technologies"><li>React.js</li><li>JavaScript</li><li>Web Speech API</li><li>Web Audio API</li><li>Groq API</li><li>REST APIs</li></ul>
+          <a class="project-open" href="#project-detail-dialog" data-project="jarvis" aria-haspopup="dialog" aria-label="View project details: JARVIS">
+            <div class="project-visual project-jarvis">
+              <img class="project-image" src="assets/projects/jarvis-illustration.svg" alt="Illustrative JARVIS voice-assistant artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
+              <span class="visual-index">PROJECT 01</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">AI / VOICE TECHNOLOGY</span>
+            </div>
+            <div class="project-meta"><div><p class="project-category">AI &amp; VOICE TECHNOLOGY</p><h3>JARVIS</h3><p>An interactive AI voice assistant combining speech recognition, LLM-powered responses, audio visualisation and browser-based voice interaction.</p></div></div>
+            <p class="project-status status-ongoing">Ongoing</p>
+            <ul class="project-tags" aria-label="Project tags"><li>React.js</li><li>JavaScript</li><li>Web Speech API</li><li>Web Audio API</li><li>Groq API</li><li>REST APIs</li></ul>
+            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+          </a>
         </article>
 
         <article class="project-card">
-          <div class="project-visual project-fingerprint">
-            <img class="project-image" src="assets/projects/fingerprint-illustration.svg" alt="Illustrative fingerprint quality artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
-            <span class="visual-index">PROJECT 02</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">COMPUTER VISION</span>
-          </div>
-          <div class="project-meta"><div><p class="project-category">COMPUTER VISION</p><h3>Fingerprint Quality Assessment</h3><p>A computer vision pipeline that evaluates fingerprint image quality using blur, brightness, glare, finger size and ridge clarity, producing a weighted quality score.</p></div></div>
-          <p class="project-status">Technical Assignment</p>
-          <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>OpenCV</li><li>Streamlit</li></ul>
+          <a class="project-open" href="#project-detail-dialog" data-project="fingerprint" aria-haspopup="dialog" aria-label="View project details: Fingerprint Quality Assessment">
+            <div class="project-visual project-fingerprint">
+              <img class="project-image" src="assets/projects/fingerprint-illustration.svg" alt="Illustrative fingerprint quality artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
+              <span class="visual-index">PROJECT 02</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">COMPUTER VISION</span>
+            </div>
+            <div class="project-meta"><div><p class="project-category">COMPUTER VISION</p><h3>Fingerprint Quality Assessment</h3><p>A computer vision pipeline that evaluates fingerprint image quality using blur, brightness, glare, finger size and ridge clarity, producing a weighted quality score.</p></div></div>
+            <p class="project-status">Technical Assignment</p>
+            <ul class="project-tags" aria-label="Project tags"><li>Python</li><li>OpenCV</li><li>Streamlit</li></ul>
+            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+          </a>
         </article>
 
         <article class="project-card">
-          <div class="project-visual project-maya">
-            <img class="project-image" src="assets/projects/maya-illustration.svg" alt="Illustrative MAYA voice-automation artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
-            <span class="visual-index">PROJECT 03</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">AI VOICE AUTOMATION</span>
-          </div>
-          <div class="project-meta"><div><p class="project-category">AI VOICE AUTOMATION</p><h3>MAYA</h3><p>An AI voicebot developed for automated customer verification, payment-link dispatch and escalation using speech recognition, LLM orchestration and text-to-speech.</p></div></div>
-          <p class="project-status">Technical Assignment</p>
-          <ul class="project-tags" aria-label="Technologies"><li>Vapi.ai</li><li>OpenAI GPT-4o</li><li>Deepgram Nova-2</li><li>ElevenLabs</li><li>Node.js</li><li>Express</li></ul>
+          <a class="project-open" href="#project-detail-dialog" data-project="maya" aria-haspopup="dialog" aria-label="View project details: MAYA">
+            <div class="project-visual project-maya">
+              <img class="project-image" src="assets/projects/maya-illustration.svg" alt="Illustrative MAYA voice-automation artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
+              <span class="visual-index">PROJECT 03</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">AI VOICE AUTOMATION</span>
+            </div>
+            <div class="project-meta"><div><p class="project-category">AI VOICE AUTOMATION</p><h3>MAYA</h3><p>An AI voicebot developed for automated customer verification, payment-link dispatch and escalation using speech recognition, LLM orchestration and text-to-speech.</p></div></div>
+            <p class="project-status">Technical Assignment</p>
+            <ul class="project-tags" aria-label="Project tags"><li>Vapi.ai</li><li>OpenAI GPT-4o</li><li>Deepgram Nova-2</li><li>ElevenLabs</li><li>Node.js</li><li>Express</li></ul>
+            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+          </a>
         </article>
 
         <article class="project-card">
-          <div class="project-visual project-sales">
-            <img class="project-image" src="assets/projects/sales-analytics-illustration.svg" alt="Illustrative sales-analytics chart artwork with no real dashboard data or screenshot" width="800" height="500" loading="lazy" decoding="async">
-            <span class="visual-index">PROJECT 04</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">DATA / ANALYTICS</span>
-          </div>
-          <div class="project-meta"><div><p class="project-category">DATA &amp; ANALYTICS</p><h3>Sales Analytics Dashboard</h3><p>An interactive sales analytics dashboard examining performance across six countries and multiple product categories using SQL-based analysis.</p></div></div>
-          <p class="project-status">Independent Work · 2026 Project</p>
-          <ul class="project-tags" aria-label="Technologies"><li>SQL</li><li>MySQL</li><li>Power BI</li></ul>
+          <a class="project-open" href="#project-detail-dialog" data-project="sales" aria-haspopup="dialog" aria-label="View project details: Sales Analytics Dashboard">
+            <div class="project-visual project-sales">
+              <img class="project-image" src="assets/projects/sales-analytics-illustration.svg" alt="Illustrative sales-analytics chart artwork with no real dashboard data or screenshot" width="800" height="500" loading="lazy" decoding="async">
+              <span class="visual-index">PROJECT 04</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">DATA / ANALYTICS</span>
+            </div>
+            <div class="project-meta"><div><p class="project-category">DATA &amp; ANALYTICS</p><h3>Sales Analytics Dashboard</h3><p>An eight-page Power BI report examining sales performance across six countries and multiple product categories using SQL-based analysis.</p></div></div>
+            <p class="project-status">2026 Project</p>
+            <ul class="project-tags" aria-label="Project tags"><li>SQL</li><li>MySQL</li><li>Power BI</li><li>CTEs</li><li>Window Functions</li></ul>
+            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a class="project-open" href="#project-detail-dialog" data-project="portfolio" aria-haspopup="dialog" aria-label="View project details: Personal Portfolio">
+            <div class="project-visual">
+              <img class="project-image" src="assets/projects/personal-portfolio-live.jpg" alt="Captured preview of Abhishek Magasala's live personal portfolio website" width="1920" height="1200" loading="lazy" decoding="async">
+              <span class="visual-index">PROJECT 05</span><span class="project-art-label project-preview-label">LIVE WEBSITE PREVIEW</span><span class="visual-caption">PERSONAL PORTFOLIO</span>
+            </div>
+            <div class="project-meta"><div><p class="project-category">PERSONAL PORTFOLIO</p><h3>Developer Portfolio</h3><p>A responsive personal portfolio presenting Abhishek's software-development profile, skills and selected work.</p></div></div>
+            <p class="project-status">Independent Work</p>
+            <ul class="project-tags" aria-label="Project tags"><li>Personal Website</li><li>Developer Profile</li></ul>
+            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a class="project-open" href="#project-detail-dialog" data-project="school" aria-haspopup="dialog" aria-label="View project details: Tulas International School Website">
+            <div class="project-visual">
+              <img class="project-image" src="assets/projects/tulas-school-live.jpg" alt="Captured preview of the live Tulas International School website redesign" width="1920" height="1200" loading="lazy" decoding="async">
+              <span class="visual-index">PROJECT 06</span><span class="project-art-label project-preview-label">LIVE WEBSITE PREVIEW</span><span class="visual-caption">WEBSITE REDESIGN</span>
+            </div>
+            <div class="project-meta"><div><p class="project-category">WEBSITE REDESIGN</p><h3>Tulas International School</h3><p>A redesign presenting admissions, academics and campus activities in a responsive school website experience.</p></div></div>
+            <p class="project-status">Technical Assignment</p>
+            <ul class="project-tags" aria-label="Project tags"><li>School Website</li><li>Responsive Redesign</li></ul>
+            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a class="project-open" href="#project-detail-dialog" data-project="sheets" aria-haspopup="dialog" aria-label="View project details: Google Sheets Automation">
+            <div class="project-visual project-sheets">
+              <img class="project-image" src="assets/projects/sheets-automation-illustration.svg" alt="Illustrative Google Sheets automation artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
+              <span class="visual-index">PROJECT 07</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">WORKFLOW AUTOMATION</span>
+            </div>
+            <div class="project-meta"><div><p class="project-category">WORKFLOW AUTOMATION</p><h3>Google Sheets Automation</h3><p>A no-code workflow that syncs spreadsheet data and helps trace trigger issues when records do not update as expected.</p></div></div>
+            <p class="project-status">Independent Work · 2025</p>
+            <ul class="project-tags" aria-label="Project tags"><li>Make</li><li>Google Sheets API</li></ul>
+            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+          </a>
         </article>
       </div>
     </section>
@@ -280,5 +333,35 @@
   <a class="wa-float" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" aria-label="Chat with AbhystraX on WhatsApp">
     <img class="wa-icon" src="file_0000000015ec82118075bb600863b333.png" alt="WhatsApp">
   </a>
+
+  <dialog class="site-dialog project-dialog" id="project-detail-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-description">
+    <button class="dialog-close" type="button" aria-label="Close project details" data-dialog-close autofocus>×</button>
+    <div class="project-dialog-layout">
+      <div class="project-dialog-media">
+        <img id="project-dialog-image" src="" alt="" width="800" height="500">
+        <p id="project-dialog-image-note" class="project-dialog-image-note"></p>
+      </div>
+      <div class="project-dialog-copy">
+        <p class="project-category" id="project-dialog-category"></p>
+        <h2 id="project-dialog-title"></h2>
+        <p class="project-status" id="project-dialog-status"></p>
+        <p id="project-dialog-description"></p>
+        <div class="project-dialog-tags">
+          <p class="dialog-label">Project tags</p>
+          <ul id="project-dialog-tags" class="project-tags"></ul>
+        </div>
+        <div id="project-dialog-actions" class="project-dialog-actions"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="site-dialog logo-dialog" id="logo-preview-dialog" aria-labelledby="logo-preview-title">
+    <button class="dialog-close" type="button" aria-label="Close logo preview" data-dialog-close autofocus>×</button>
+    <div class="logo-preview-content">
+      <div class="logo-preview-art"><img src="file_00000000415882118087fab5d2471753.png" alt="AbhystraX logo" class="logo-preview-image"></div>
+      <h2 id="logo-preview-title">AbhystraX</h2>
+      <p>Digital Experiences Beyond the Ordinary.</p>
+    </div>
+  </dialog>
 </body>
 </html>

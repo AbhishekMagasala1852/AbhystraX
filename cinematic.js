@@ -5,41 +5,35 @@
   const small = innerWidth < 700;
   const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
-  // Keep the preloader in the DOM so the navbar logo can replay it.
+  // Keep the intro separate from the logo preview and dismiss it when the page is ready.
   const loader = document.querySelector(".preloader");
-  const closeLoader = () => {
-    if (!loader) return;
-    clearTimeout(loaderTimer);
-    if (loader.contains(document.activeElement)) {
-      const brand = document.getElementById("brand-logo-btn");
-      if (brand) brand.focus();
-      else document.activeElement.blur();
-    }
-    loader.classList.remove("is-active");
-    loader.setAttribute("aria-hidden", "true");
-    document.body.classList.add("is-loaded");
-  };
-  let loaderTimer;
-  if (loader) {
-    const closeButton = loader.querySelector(".preloader-close");
-    const startLoader = () => {
-      clearTimeout(loaderTimer);
+  if (loader && typeof loader.showModal === "function") {
+    let fallbackTimer, closeTimer, closing = false;
+    const closeLoader = () => {
+      clearTimeout(fallbackTimer);
+      if (!loader.open || closing) return;
+      closing = true;
       loader.classList.remove("is-active");
-      void loader.offsetWidth;
-      loader.setAttribute("aria-hidden", "false");
-      loader.classList.add("is-active");
-      loaderTimer = setTimeout(closeLoader, 1750);
+      closeTimer = setTimeout(() => {
+        if (loader.open) loader.close();
+        document.body.classList.add("is-loaded");
+      }, reduce ? 0 : 360);
     };
-    closeButton.addEventListener("click", closeLoader);
-    loaderTimer = setTimeout(closeLoader, 1750);
-
-    const brand = document.getElementById("brand-logo-btn");
-    if (brand) {
-      brand.addEventListener("click", e => {
-        e.preventDefault();
-        startLoader();
-      });
-    }
+    const closeButton = loader.querySelector(".preloader-close");
+    if (closeButton) closeButton.addEventListener("click", closeLoader);
+    loader.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeLoader();
+    });
+    loader.addEventListener("close", () => {
+      clearTimeout(fallbackTimer);
+      clearTimeout(closeTimer);
+      document.body.classList.add("is-loaded");
+    });
+    loader.showModal();
+    if (document.readyState === "complete") requestAnimationFrame(closeLoader);
+    else window.addEventListener("load", closeLoader, { once: true });
+    fallbackTimer = setTimeout(closeLoader, 6000);
   } else {
     document.body.classList.add("is-loaded");
   }
@@ -70,8 +64,17 @@
     init();
     if (reduce) draw();
     else {
-      const loop = t => { requestAnimationFrame(loop); if (scrolling || t - last < 33) return; last = t; draw(); };
-      requestAnimationFrame(loop);
+      let frame = 0;
+      const loop = t => {
+        frame = 0;
+        if (document.hidden) return;
+        if (!scrolling && t - last >= 33) { last = t; draw(); }
+        frame = requestAnimationFrame(loop);
+      };
+      const start = () => { if (!document.hidden && !frame) frame = requestAnimationFrame(loop); };
+      const stop = () => { if (frame) cancelAnimationFrame(frame); frame = 0; };
+      document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else start(); });
+      start();
       addEventListener("scroll", () => { scrolling = true; clearTimeout(st); st = setTimeout(() => scrolling = false, 150); }, { passive: true });
       if (fine) addEventListener("pointermove", e => { m.x = e.clientX; m.y = e.clientY; }, { passive: true });
     }

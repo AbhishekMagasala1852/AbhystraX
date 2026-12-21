@@ -3,6 +3,10 @@
   const $ = s => document.querySelector(s), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const year = $("#year"); if (year) year.textContent = new Date().getFullYear();
 
+  const syncPageVisibility = () => document.body.classList.toggle("page-hidden", document.hidden);
+  document.addEventListener("visibilitychange", syncPageVisibility);
+  syncPageVisibility();
+
   // Mobile navigation
   const btn = $(".menu-toggle"), nav = $(".primary-nav");
   if (btn && nav) {
