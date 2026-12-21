@@ -59,7 +59,7 @@ dialog.case[open]{animation:caseIn .4s cubic-bezier(.2,.8,.2,1)}@keyframes caseI
 @media(prefers-reduced-motion:reduce){dialog.case[open]{animation:none}}
 
 /* ============================================================
-   BRAND LOCKUP: LOGO + NAME BESIDE IT
+   FULL COSMIC LOGO (UNCROPPED) IN NAVBAR
    ============================================================ */
 html, body { max-width: 100%; overflow-x: hidden; }
 @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
@@ -67,71 +67,52 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
   text-decoration: none;
   position: relative;
   z-index: 5;
 }
 .brand-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
+  width: clamp(160px, 38vw, 210px);
+  height: 56px;
   object-fit: cover;
-  object-position: 88% 50%;
+  object-position: 50% 50%;
   display: block;
-  flex-shrink: 0;
-  background: #080914;
-  border: 1px solid rgba(168, 139, 250, .55);
-  box-shadow: 0 0 18px rgba(139, 92, 246, .5), inset 0 0 12px rgba(34, 211, 238, .25);
-  filter: contrast(1.15) saturate(1.25);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-mask-image: radial-gradient(ellipse 64% 90% at 50% 50%, #000 70%, transparent 98%);
+  mask-image: radial-gradient(ellipse 64% 90% at 50% 50%, #000 70%, transparent 98%);
+  filter: contrast(1.14) saturate(1.22) drop-shadow(0 0 14px rgba(139, 92, 246, .55));
   transform-origin: center;
-  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s ease;
 }
 .brand:hover .brand-logo {
-  transform: scale(1.07) rotate(-3deg);
-  box-shadow: 0 0 26px rgba(34, 211, 238, .75), 0 0 40px rgba(139, 92, 246, .55);
+  transform: scale(1.04);
+  filter: contrast(1.16) saturate(1.3) drop-shadow(0 0 22px rgba(34, 211, 238, .75));
 }
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
-.brand-name {
-  font: 700 15px var(--font-display);
-  letter-spacing: 1.8px;
-  color: #fff;
-  white-space: nowrap;
-}
-.brand-name span { color: var(--cyan); }
-.brand-text small {
-  display: block;
-  margin-top: 4px;
-  color: #8a8da3;
-  font: 500 7.5px var(--font-body);
-  letter-spacing: 2.1px;
-  white-space: nowrap;
-}
-/* Click animation on logo */
 .brand.logo-pop .brand-logo {
   animation: logoPop .65s cubic-bezier(.2, .8, .2, 1);
 }
 @keyframes logoPop {
   0% { transform: scale(1) rotate(0); }
-  30% { transform: scale(1.25) rotate(-8deg); }
-  60% { transform: scale(.95) rotate(4deg); }
+  30% { transform: scale(1.16) rotate(-3deg); }
+  60% { transform: scale(.96) rotate(2deg); }
   100% { transform: scale(1) rotate(0); }
 }
 
 .footer-logo {
+  width: 190px;
   height: 52px;
-  width: auto;
-  max-width: 220px;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: 50% 50%;
   display: block;
-  margin-bottom: 6px;
-  -webkit-mask-image: radial-gradient(ellipse 46% 50% at 50% 50%, #000 76%, transparent 99%);
-  mask-image: radial-gradient(ellipse 46% 50% at 50% 50%, #000 76%, transparent 99%);
-  filter: contrast(1.1) saturate(1.15) drop-shadow(0 0 12px rgba(139, 92, 246, .4));
+  margin-bottom: 8px;
+  background: transparent;
+  border: 0;
+  -webkit-mask-image: radial-gradient(ellipse 64% 90% at 50% 50%, #000 70%, transparent 98%);
+  mask-image: radial-gradient(ellipse 64% 90% at 50% 50%, #000 70%, transparent 98%);
+  filter: contrast(1.12) saturate(1.18) drop-shadow(0 0 12px rgba(139, 92, 246, .45));
 }
 
 /* ============================================================
@@ -153,10 +134,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
 @media (max-width: 650px) {
   html { scroll-padding-top: 80px; }
   .site-header { height: 70px; padding: 0 16px; }
-  .brand { gap: 9px; }
-  .brand-logo { width: 42px; height: 42px; border-radius: 11px; }
-  .brand-name { font-size: 13.5px; letter-spacing: 1.5px; }
-  .brand-text small { font-size: 6.5px; letter-spacing: 1.8px; margin-top: 3px; }
+  .brand-logo { width: 152px; height: 46px; }
+  .footer-logo { width: 150px; height: 42px; }
   .primary-nav {
     max-height: calc(100vh - 70px);
     overflow-y: auto;
@@ -174,6 +153,112 @@ html, body { max-width: 100%; overflow-x: hidden; }
     padding-bottom: 0;
     position: relative;
     z-index: 3;
+  }
+  .hero-art {
+    width: min(380px, 100%);
+    height: 480px;
+    top: auto;
+    right: auto;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%) scale(.68);
+    transform-origin: center bottom;
+    opacity: .82;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero-side-note { display: none; }
+}
+
+/* ============================================================
+   COSMIC WHATSAPP FLOAT — APPEARS AFTER PRELOADER / LOGO INTRO
+   ============================================================ */
+.wa-float {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 999;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #080914;
+  border: 1px solid rgba(168, 139, 250, .55);
+  box-shadow: 0 0 22px rgba(139, 92, 246, .65), 0 0 38px rgba(34, 211, 238, .3);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, opacity .45s ease;
+  isolation: isolate;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(24px) scale(.75);
+}
+body.is-loaded .wa-float {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  animation: wa-glow 2.6s ease-in-out 1.2s infinite;
+}
+body.is-loaded .wa-float::before { animation: wa-pulse 2.4s ease-out 1.3s infinite; }
+body.is-loaded .wa-float::after { animation: wa-pulse 2.4s ease-out 2.5s infinite; }
+
+.wa-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  clip-path: circle(46.5% at 50% 50%);
+  transform: scale(1.03);
+  transition: transform .35s ease;
+  pointer-events: none;
+}
+.wa-float::before,
+.wa-float::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(168, 139, 250, .7);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+}
+.wa-float::after { border-color: rgba(34, 211, 238, .55); }
+.wa-float:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 0 28px rgba(139, 92, 246, .9), 0 0 48px rgba(34, 211, 238, .55);
+}
+.wa-float:hover .wa-icon {
+  transform: scale(1.12) rotate(5deg);
+}
+.wa-float:active { transform: scale(.95); }
+
+@keyframes wa-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, .6), 0 0 34px rgba(34, 211, 238, .25); }
+  50% { box-shadow: 0 0 30px rgba(139, 92, 246, .9), 0 0 48px rgba(34, 211, 238, .5); }
+}
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: .85; }
+  100% { transform: scale(1.78); opacity: 0; }
+}
+
+@media (max-width: 650px) {
+  .wa-float {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 58px;
+    height: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float, .wa-float::before, .wa-float::after, .wa-icon {
+    animation: none;
+  }
+  .wa-float, .wa-icon { transition: none; }
+  body.is-loaded .wa-float { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+}: 3;
   }
   .hero-art {
     width: min(380px, 100%);
