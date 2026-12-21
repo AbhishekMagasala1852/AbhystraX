@@ -1,41 +1,5 @@
 /* AbhystraX — cinematic layer (loads after style.css) */
-#fx-canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.75;width:100%;height:100%}
-.hero-art{transition:transform .25s ease-out}
 .button,.nav-contact,.circle-link{transition:transform .25s ease-out}
-
-.preloader{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#17102d 0%,#080914 58%);color:#f4f3fb;
-  opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s ease,visibility .35s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
-.preloader:not([open]){display:none}
-.preloader[open]{display:flex}
-.preloader::backdrop{background:rgba(8,9,20,.92)}
-.preloader.is-active{visibility:visible;opacity:1;transform:none}
-.preloader-aurora{position:absolute;inset:-25%;pointer-events:none;background:radial-gradient(ellipse at 24% 42%,rgba(139,92,246,.4),transparent 40%),radial-gradient(ellipse at 77% 55%,rgba(34,211,238,.3),transparent 38%),radial-gradient(ellipse at 52% 80%,rgba(217,70,239,.18),transparent 38%);filter:blur(24px);animation:aurora-drift 12s ease-in-out infinite alternate}
-.preloader-aurora::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 14% 25%,rgba(255,255,255,.8) 50%,transparent 100%),radial-gradient(1px 1px at 73% 18%,rgba(255,255,255,.7) 50%,transparent 100%),radial-gradient(1px 1px at 89% 72%,rgba(255,255,255,.65) 50%,transparent 100%),radial-gradient(1px 1px at 38% 82%,rgba(255,255,255,.55) 50%,transparent 100%);background-size:100% 100%;animation:star-drift 36s ease-in-out infinite alternate}
-.preloader-inner{position:relative;z-index:1;width:100%;max-width:480px;margin:0 auto;padding:0 24px;text-align:center;font-family:"Space Grotesk",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.preloader-close{position:absolute;top:max(22px,env(safe-area-inset-top));right:max(22px,env(safe-area-inset-right));z-index:2;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(14,12,31,.72);color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 0 20px rgba(139,92,246,.4);pointer-events:auto}
-.preloader-close:hover{border-color:#22d3ee;box-shadow:0 0 28px rgba(34,211,238,.55),0 0 42px rgba(139,92,246,.45)}
-.preloader-logo-frame{position:relative;display:block;overflow:hidden;width:min(420px,86vw);aspect-ratio:16/7;margin:0 auto;animation:logo-fade .9s cubic-bezier(.2,.8,.2,1) both}
-.preloader-logo-frame::after{content:"";position:absolute;inset:-20% -35%;pointer-events:none;background:linear-gradient(108deg,transparent 42%,rgba(255,255,255,.42) 49%,rgba(34,211,238,.38) 51%,transparent 58%);mix-blend-mode:screen;transform:translateX(-120%) skewX(-12deg);animation:logo-sweep 4.4s ease-in-out .7s infinite}
-.preloader-logo{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;margin:0 auto;
-  -webkit-mask-image:radial-gradient(ellipse 62% 88% at 50% 50%,#000 72%,transparent 98%);
-  mask-image:radial-gradient(ellipse 62% 88% at 50% 50%,#000 72%,transparent 98%);
-  filter:contrast(1.15) saturate(1.28) drop-shadow(0 0 30px rgba(139,92,246,.82)) drop-shadow(0 0 58px rgba(34,211,238,.52));
-  animation:pl-breathe 2.8s ease-in-out .2s infinite}
-.preloader-name{display:flex;align-items:baseline;gap:0;margin:0;color:#f4f3fb;font:600 clamp(1.35rem,5vw,2rem)/1 var(--font-display);letter-spacing:.17em;text-shadow:0 0 16px rgba(255,255,255,.4),0 0 34px rgba(139,92,246,.8)}
-.preloader-first-letter{display:inline-block;color:#fff;text-shadow:0 0 10px #fff,0 0 24px #a855f7,0 0 40px #22d3ee;animation:letter-drop .85s cubic-bezier(.16,1,.3,1) both}
-.preloader-name>span:last-child{animation:name-reveal .7s ease .28s both}
-.preloader-tagline{margin:10px 0 0;color:#a6a4c4;font:500 8px var(--font-body);letter-spacing:.24em}
-.preloader-status{margin:26px 0 0;color:#a6a4c4;font:500 10px var(--font-body);letter-spacing:.08em}
-.preloader-ready-indicator{width:min(180px,54vw);height:2px;margin:12px auto 0;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
-.preloader-ready-indicator span{display:block;width:40%;height:100%;border-radius:2px;background:linear-gradient(90deg,#8b5cf6,#d946ef,#22d3ee);box-shadow:0 0 14px rgba(34,211,238,.85);animation:ready-scan 1.5s ease-in-out infinite alternate}
-@keyframes ready-scan{from{transform:translateX(-20%)}to{transform:translateX(170%)}}
-@keyframes aurora-drift{to{transform:translate3d(3%,-2%,0) scale(1.06)}}
-@keyframes star-drift{to{transform:translate3d(-1.5%,1%,0)}}
-@keyframes logo-sweep{0%,18%{transform:translateX(-120%) skewX(-12deg)}58%,100%{transform:translateX(120%) skewX(-12deg)}}
-@keyframes logo-fade{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes letter-drop{from{opacity:0;transform:translateY(-1.5em) rotate(-12deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
-@keyframes name-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pl-breathe{0%,100%{transform:scale(1);filter:contrast(1.15) saturate(1.24) drop-shadow(0 0 28px rgba(139,92,246,.75)) drop-shadow(0 0 52px rgba(34,211,238,.42))}50%{transform:scale(1.025);filter:contrast(1.2) saturate(1.35) drop-shadow(0 0 38px rgba(139,92,246,.98)) drop-shadow(0 0 68px rgba(34,211,238,.68))}}
 
 .marquee{overflow:hidden;width:100%;border-block:1px solid rgba(255,255,255,.1);padding:1rem 0;
   background:rgba(8,9,20,.7)}
@@ -52,19 +16,6 @@
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
-/* GSAP-free motion: CSS animations + IntersectionObserver reveals */
-.hero-copy>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) .45s backwards}
-.hero-copy>:nth-child(2){animation-delay:.53s}.hero-copy>:nth-child(3){animation-delay:.61s}.hero-copy>:nth-child(4){animation-delay:.69s}.hero-copy>:nth-child(5){animation-delay:.77s}
-.hero-art{animation:artIn 1s ease .5s backwards}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}}@keyframes artIn{from{opacity:0}}
-.glow-a{width:330px;height:330px;top:70px;left:70px;background:radial-gradient(circle,rgba(116,59,233,.7),transparent 68%)}
-.glow-b{width:240px;height:240px;bottom:40px;right:-30px;background:radial-gradient(circle,rgba(5,196,215,.45),transparent 68%)}
-.art-glow{filter:none;opacity:1}
-.orbit-one{--r:-25deg}.orbit-two{--r:48deg}.orbit-three{--r:-65deg}
-.art-orbit{transform:rotate(var(--r));animation:spin 65s linear infinite;will-change:transform}
-@keyframes spin{to{transform:rotate(calc(var(--r) + 360deg))}}
-.art-core{animation:floatCore 3.5s ease-in-out infinite}
-@keyframes floatCore{0%,100%{transform:rotate(-20deg)}50%{transform:translateY(-12px) rotate(-20deg)}}
 .studio-planet{animation:floatPlanet 4s ease-in-out infinite}
 @keyframes floatPlanet{50%{transform:translateY(-10px)}}
 .paused,.paused *{animation-play-state:paused!important}
@@ -73,19 +24,13 @@
 .rv.in{opacity:1;transform:none}
 .scroll-progress{will-change:transform}
 
-/* Mobile preloader: aligned + different exit animation type */
 @media(max-width:650px){
-  .preloader-logo-frame{width:min(340px,84vw)}
-  .preloader-close{top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
-  .preloader-tagline{font-size:7px;letter-spacing:.18em}
   .marquee-group{gap:1.6rem;padding-right:1.6rem}
-  .art-orbit,.art-core,.studio-planet{animation:none;will-change:auto}
-  .art-orbit{transform:rotate(var(--r))}
+  .studio-planet{animation:none;will-change:auto}
   .cursor-glow{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
-  .marquee-track,.brand-emblem::before,.brand-emblem::after,.preloader-aurora,.preloader-aurora::after,.preloader-logo-frame,.preloader-logo-frame::after,.preloader-logo,.preloader-ready-indicator span,.preloader-first-letter,.preloader-name>span:last-child{animation:none}
-  .preloader-ready-indicator span{width:100%;transform:none}
+  .marquee-track,.brand-emblem::before,.brand-emblem::after{animation:none}
 }

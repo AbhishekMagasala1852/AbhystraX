@@ -153,7 +153,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 
 /* ============================================================
-   FIXED NAVBAR & MOBILE HERO
+   FIXED NAVBAR
    ============================================================ */
 .site-header {
   position: fixed;
@@ -181,37 +181,10 @@ html, body { max-width: 100%; overflow-x: hidden; }
     overflow-y: auto;
     background: #101222;
   }
-  .hero {
-    min-height: auto;
-    padding-top: 115px;
-    padding-bottom: 340px;
-    align-items: flex-start;
-    overflow: hidden;
-  }
-  .hero-copy {
-    width: 100%;
-    padding-bottom: 0;
-    position: relative;
-    z-index: 3;
-  }
-  .hero-art {
-    width: min(380px, 100%);
-    height: 480px;
-    top: auto;
-    right: auto;
-    bottom: -30px;
-    left: 50%;
-    transform: translateX(-50%) scale(.68);
-    transform-origin: center bottom;
-    opacity: .82;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .hero-side-note { display: none; }
 }
 
 /* ============================================================
-   COSMIC WHATSAPP FLOAT — APPEARS AFTER PRELOADER / LOGO INTRO
+   COSMIC WHATSAPP FLOAT — APPEARS AFTER HERO INITIALIZATION
    ============================================================ */
 .wa-float {
   position: fixed;
