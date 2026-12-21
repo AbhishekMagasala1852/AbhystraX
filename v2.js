@@ -146,6 +146,8 @@
       const description = card.querySelector(".project-meta p:not(.project-category)");
       const artworkNote = card.querySelector(".project-art-label");
 
+      projectFields.image.srcset = image.getAttribute("srcset") || "";
+      projectFields.image.sizes = "(max-width: 650px) calc(100vw - 40px), 600px";
       projectFields.image.src = image.getAttribute("src");
       projectFields.image.alt = image.alt;
       projectFields.imageNote.textContent = artworkNote ? artworkNote.textContent : "";
