@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="68" y1="31" x2="734" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102B38"/>
+      <stop offset="1" stop-color="#101525"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="255" y1="130" x2="560" y2="394" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#71F1E2"/>
+      <stop offset=".55" stop-color="#55CDE9"/>
+      <stop offset="1" stop-color="#9B8CFF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h800v500H0z"/>
+  <path stroke="#66D9E7" stroke-opacity=".1" d="M40 80h720M40 160h720M40 240h720M40 320h720M40 400h720"/>
+  <rect x="204" y="58" width="392" height="384" rx="26" stroke="#76E5E1" stroke-opacity=".28"/>
+  <path d="M400 129c-80 0-145 65-145 145 0 33 11 63 29 87M400 157c-65 0-117 52-117 117 0 28 10 54 27 74M400 185c-49 0-89 40-89 89 0 27 12 51 31 67M400 213c-34 0-61 27-61 61 0 25 15 46 36 56M400 241c-18 0-33 15-33 33 0 13 8 25 20 30" stroke="url(#ridge)" stroke-linecap="round" stroke-width="8"/>
+  <path d="M400 129c80 0 145 65 145 145 0 40-16 76-42 102M400 157c65 0 117 52 117 117 0 32-13 61-34 82M400 185c49 0 89 40 89 89 0 28-13 53-34 70M400 213c34 0 61 27 61 61 0 23-13 43-32 54M400 241c18 0 33 15 33 33 0 12-7 22-17 28" stroke="url(#ridge)" stroke-linecap="round" stroke-width="8"/>
+  <path d="M400 101v-21M400 420v-21M227 250h-21M594 250h-21" stroke="#D5FBF5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="400" cy="274" r="5" fill="#E8FFFC"/>
+  <circle cx="400" cy="250" r="180" stroke="#22D3EE" stroke-opacity=".14" stroke-dasharray="2 12"/>
+</svg>

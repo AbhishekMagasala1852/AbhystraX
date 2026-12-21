@@ -5,18 +5,43 @@
   const small = innerWidth < 700;
   const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
-  // Preloader is CSS-timed. When it finishes, mark body.is-loaded so the WhatsApp button enters AFTER the logo intro.
+  // Keep the preloader in the DOM so the navbar logo can replay it.
   const loader = document.querySelector(".preloader");
-  const markLoaded = () => {
-    if (document.body.classList.contains("is-loaded")) return;
+  const closeLoader = () => {
+    if (!loader) return;
+    clearTimeout(loaderTimer);
+    if (loader.contains(document.activeElement)) {
+      const brand = document.getElementById("brand-logo-btn");
+      if (brand) brand.focus();
+      else document.activeElement.blur();
+    }
+    loader.classList.remove("is-active");
+    loader.setAttribute("aria-hidden", "true");
     document.body.classList.add("is-loaded");
-    if (loader && loader.parentNode) loader.remove();
   };
+  let loaderTimer;
   if (loader) {
-    loader.addEventListener("animationend", e => { if (e.animationName === "pl-out") markLoaded(); });
-    setTimeout(markLoaded, 1600);
+    const closeButton = loader.querySelector(".preloader-close");
+    const startLoader = () => {
+      clearTimeout(loaderTimer);
+      loader.classList.remove("is-active");
+      void loader.offsetWidth;
+      loader.setAttribute("aria-hidden", "false");
+      loader.classList.add("is-active");
+      loaderTimer = setTimeout(closeLoader, 1750);
+    };
+    closeButton.addEventListener("click", closeLoader);
+    loaderTimer = setTimeout(closeLoader, 1750);
+
+    const brand = document.getElementById("brand-logo-btn");
+    if (brand) {
+      brand.addEventListener("click", e => {
+        e.preventDefault();
+        startLoader();
+      });
+    }
   } else {
-    markLoaded();
+    document.body.classList.add("is-loaded");
   }
 
   // Particle field: capped count, 1x pixel ratio, 30fps, idle while scrolling, no resize churn
@@ -52,17 +77,6 @@
     }
     let rw = innerWidth, rt; // ignore height-only resizes (mobile address bar) to avoid reallocating the canvas while scrolling
     addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => { init(); if (reduce) draw(); }, 200); });
-  }
-
-  // Navbar logo click -> quick pop/glow animation on the logo itself
-  const brand = document.getElementById("brand-logo-btn");
-  if (brand) {
-    brand.addEventListener("click", () => {
-      brand.classList.remove("logo-pop");
-      void brand.offsetWidth; // restart animation
-      brand.classList.add("logo-pop");
-      setTimeout(() => brand.classList.remove("logo-pop"), 750);
-    });
   }
 
   if (reduce || !fine || small) return;

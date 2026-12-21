@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="69" y1="22" x2="739" y2="489" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#311A43"/>
+      <stop offset=".55" stop-color="#17152D"/>
+      <stop offset="1" stop-color="#101B2A"/>
+    </linearGradient>
+    <radialGradient id="voice" cx="0" cy="0" r="1" gradientTransform="matrix(0 150 -150 0 400 250)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7B5FF" stop-opacity=".88"/>
+      <stop offset=".4" stop-color="#A650DC" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#D946EF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="signal" x1="204" y1="250" x2="596" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset=".5" stop-color="#F2C9FF"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h800v500H0z"/>
+  <circle cx="400" cy="250" r="204" stroke="#C084FC" stroke-opacity=".13"/>
+  <circle cx="400" cy="250" r="173" stroke="#22D3EE" stroke-opacity=".2" stroke-dasharray="5 13"/>
+  <circle cx="400" cy="250" r="137" fill="url(#voice)"/>
+  <circle cx="400" cy="250" r="111" stroke="#F0ABFC" stroke-opacity=".6"/>
+  <circle cx="400" cy="250" r="88" stroke="#22D3EE" stroke-opacity=".42" stroke-dasharray="2 9"/>
+  <path d="M204 250h74l15-28 20 56 21-91 25 126 21-70 20 30 20-16 20 22 21-51 20 44 20-22 20 1h75" stroke="url(#signal)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="400" cy="250" r="12" fill="#FFF7FF"/>
+  <path d="M134 148c18-18 42-29 69-29M666 352c-18 18-42 29-69 29" stroke="#D946EF" stroke-opacity=".55" stroke-linecap="round" stroke-width="2"/>
+  <circle cx="203" cy="119" r="5" fill="#22D3EE"/>
+  <circle cx="597" cy="381" r="5" fill="#F472B6"/>
+  <path d="M400 46v42M400 412v42M196 250h42M562 250h42" stroke="#C4B5FD" stroke-opacity=".55" stroke-linecap="round"/>
+</svg>
