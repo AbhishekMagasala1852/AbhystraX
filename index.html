@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#080914">
   <meta name="description" content="AbhystraX designs distinctive websites, develops intelligent AI-powered applications and builds practical software solutions for businesses.">
   <title>AbhystraX® — Creative Development &amp; AI Solutions</title>
+  <link rel="canonical" href="https://abhystrax.vercel.app/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,12 +14,15 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cinematic.css">
   <link rel="stylesheet" href="v2.css">
-  <link rel="icon" type="image/png" href="file_00000000415882118087fab5d2471753.png">
+  <link rel="icon" type="image/webp" href="assets/brand/abhystrax-logo.webp">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abhystrax.vercel.app/">
   <meta property="og:title" content="AbhystraX® — Creative Development &amp; AI Solutions">
   <meta property="og:description" content="AbhystraX designs distinctive websites, develops intelligent AI-powered applications and builds practical software solutions for businesses.">
-  <meta property="og:image" content="file_00000000415882118087fab5d2471753.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://abhystrax.vercel.app/assets/brand/abhystrax-logo.webp">
+  <meta property="og:image:alt" content="AbhystraX logo in violet and cyan">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://abhystrax.vercel.app/assets/brand/abhystrax-logo.webp">
   <script defer src="main.js"></script>
   <script defer src="cinematic.js"></script>
   <script defer src="v2.js"></script>
@@ -28,7 +32,7 @@
     <div class="preloader-aurora" aria-hidden="true"></div>
     <button class="preloader-close" type="button" aria-label="Close loading animation" autofocus>×</button>
     <div class="preloader-inner">
-      <span class="preloader-logo-frame"><img class="preloader-logo" src="file_00000000415882118087fab5d2471753.png" alt=""></span>
+      <span class="preloader-logo-frame"><img class="preloader-logo" src="assets/brand/abhystrax-logo.webp" alt="" width="840" height="473"></span>
       <p class="preloader-name" id="preloader-title"><span class="preloader-first-letter" aria-hidden="true">A</span><span aria-hidden="true">BHYSTraX</span></p>
       <p class="preloader-tagline">DIGITAL EXPERIENCES BEYOND THE ORDINARY</p>
       <p class="preloader-status">Preparing your experience</p>
@@ -41,7 +45,7 @@
 
   <header class="site-header">
     <button class="brand" type="button" id="brand-logo-btn" aria-label="View the AbhystraX logo" aria-haspopup="dialog" aria-controls="logo-preview-dialog">
-      <span class="brand-emblem" aria-hidden="true"><img class="brand-logo" src="file_00000000415882118087fab5d2471753.png" alt=""></span>
+      <span class="brand-emblem" aria-hidden="true"><img class="brand-logo" src="assets/brand/abhystrax-logo.webp" alt="" width="840" height="473"></span>
       <span class="brand-copy" aria-hidden="true">DIGITAL<br>STUDIO</span>
     </button>
 
@@ -118,12 +122,22 @@
 
     <section class="work-section section-shell section-pad" id="work">
       <div class="section-heading">
-        <div><p class="eyebrow">02 / SELECTED WORK &amp; EXPERIMENTS</p><h2>Ideas in <span class="gradient-text">motion.</span></h2></div>
+        <div><p class="eyebrow">02 / THE PORTFOLIO</p><h2>Selected Work &amp; <span class="gradient-text">Experiments</span></h2></div>
         <p class="section-note">A collection of digital experiences, AI experiments and software solutions we've been building.</p>
       </div>
 
-      <div class="project-grid">
-        <article class="project-card">
+      <div class="project-filters" role="group" aria-label="Filter projects by category">
+        <button class="project-filter is-active" type="button" data-project-filter="all" aria-pressed="true">All</button>
+        <button class="project-filter" type="button" data-project-filter="web-development" aria-pressed="false">Web Development</button>
+        <button class="project-filter" type="button" data-project-filter="ai-voice" aria-pressed="false">AI &amp; Voice</button>
+        <button class="project-filter" type="button" data-project-filter="computer-vision" aria-pressed="false">Computer Vision</button>
+        <button class="project-filter" type="button" data-project-filter="data-analytics" aria-pressed="false">Data &amp; Analytics</button>
+        <button class="project-filter" type="button" data-project-filter="automation" aria-pressed="false">Automation</button>
+      </div>
+      <p class="project-filter-status" id="project-filter-status" role="status" aria-live="polite">Showing all 7 projects.</p>
+
+      <div class="project-grid" id="project-grid">
+        <article class="project-card" data-category="ai-voice">
           <a class="project-open" href="#project-detail-dialog" data-project="jarvis" aria-haspopup="dialog" aria-label="View project details: JARVIS">
             <div class="project-visual project-jarvis">
               <img class="project-image" src="assets/projects/jarvis-illustration.svg" alt="Illustrative JARVIS voice-assistant artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
@@ -132,11 +146,11 @@
             <div class="project-meta"><div><p class="project-category">AI &amp; VOICE TECHNOLOGY</p><h3>JARVIS</h3><p>An interactive AI voice assistant combining speech recognition, LLM-powered responses, audio visualisation and browser-based voice interaction.</p></div></div>
             <p class="project-status status-ongoing">Ongoing</p>
             <ul class="project-tags" aria-label="Project tags"><li>React.js</li><li>JavaScript</li><li>Web Speech API</li><li>Web Audio API</li><li>Groq API</li><li>REST APIs</li></ul>
-            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+            <span class="project-card-cta" aria-hidden="true">View details <span>↗</span></span>
           </a>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="computer-vision">
           <a class="project-open" href="#project-detail-dialog" data-project="fingerprint" aria-haspopup="dialog" aria-label="View project details: Fingerprint Quality Assessment">
             <div class="project-visual project-fingerprint">
               <img class="project-image" src="assets/projects/fingerprint-illustration.svg" alt="Illustrative fingerprint quality artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
@@ -145,11 +159,11 @@
             <div class="project-meta"><div><p class="project-category">COMPUTER VISION</p><h3>Fingerprint Quality Assessment</h3><p>A computer vision pipeline that evaluates fingerprint image quality using blur, brightness, glare, finger size and ridge clarity, producing a weighted quality score.</p></div></div>
             <p class="project-status">Technical Assignment</p>
             <ul class="project-tags" aria-label="Project tags"><li>Python</li><li>OpenCV</li><li>Streamlit</li></ul>
-            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+            <span class="project-card-cta" aria-hidden="true">View details <span>↗</span></span>
           </a>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="ai-voice">
           <a class="project-open" href="#project-detail-dialog" data-project="maya" aria-haspopup="dialog" aria-label="View project details: MAYA">
             <div class="project-visual project-maya">
               <img class="project-image" src="assets/projects/maya-illustration.svg" alt="Illustrative MAYA voice-automation artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
@@ -158,59 +172,59 @@
             <div class="project-meta"><div><p class="project-category">AI VOICE AUTOMATION</p><h3>MAYA</h3><p>An AI voicebot developed for automated customer verification, payment-link dispatch and escalation using speech recognition, LLM orchestration and text-to-speech.</p></div></div>
             <p class="project-status">Technical Assignment</p>
             <ul class="project-tags" aria-label="Project tags"><li>Vapi.ai</li><li>OpenAI GPT-4o</li><li>Deepgram Nova-2</li><li>ElevenLabs</li><li>Node.js</li><li>Express</li></ul>
-            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+            <span class="project-card-cta" aria-hidden="true">View details <span>↗</span></span>
           </a>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="data-analytics">
           <a class="project-open" href="#project-detail-dialog" data-project="sales" aria-haspopup="dialog" aria-label="View project details: Sales Analytics Dashboard">
             <div class="project-visual project-sales">
               <img class="project-image" src="assets/projects/sales-analytics-illustration.svg" alt="Illustrative sales-analytics chart artwork with no real dashboard data or screenshot" width="800" height="500" loading="lazy" decoding="async">
               <span class="visual-index">PROJECT 04</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">DATA / ANALYTICS</span>
             </div>
             <div class="project-meta"><div><p class="project-category">DATA &amp; ANALYTICS</p><h3>Sales Analytics Dashboard</h3><p>An eight-page Power BI report examining sales performance across six countries and multiple product categories using SQL-based analysis.</p></div></div>
-            <p class="project-status">2026 Project</p>
+            <p class="project-status">Independent Work</p>
             <ul class="project-tags" aria-label="Project tags"><li>SQL</li><li>MySQL</li><li>Power BI</li><li>CTEs</li><li>Window Functions</li></ul>
-            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+            <span class="project-card-cta" aria-hidden="true">View details <span>↗</span></span>
           </a>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="web-development">
           <a class="project-open" href="#project-detail-dialog" data-project="portfolio" aria-haspopup="dialog" aria-label="View project details: Personal Portfolio">
             <div class="project-visual">
-              <img class="project-image" src="assets/projects/personal-portfolio-live.jpg" alt="Captured preview of Abhishek Magasala's live personal portfolio website" width="1920" height="1200" loading="lazy" decoding="async">
+              <img class="project-image" src="assets/projects/personal-portfolio-live.webp" alt="Captured preview of Abhishek Magasala's live personal portfolio website" width="1000" height="625" loading="lazy" decoding="async">
               <span class="visual-index">PROJECT 05</span><span class="project-art-label project-preview-label">LIVE WEBSITE PREVIEW</span><span class="visual-caption">PERSONAL PORTFOLIO</span>
             </div>
-            <div class="project-meta"><div><p class="project-category">PERSONAL PORTFOLIO</p><h3>Developer Portfolio</h3><p>A responsive personal portfolio presenting Abhishek's software-development profile, skills and selected work.</p></div></div>
-            <p class="project-status">Independent Work</p>
+            <div class="project-meta"><div><p class="project-category">WEB DEVELOPMENT</p><h3>Abhishek's Personal Portfolio</h3><p>A responsive personal developer portfolio presenting technical skills, professional experience, projects and contact information.</p></div></div>
+            <p class="project-status">Personal Project</p>
             <ul class="project-tags" aria-label="Project tags"><li>Personal Website</li><li>Developer Profile</li></ul>
-            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+            <span class="project-card-cta" aria-hidden="true">View details <span>↗</span></span>
           </a>
         </article>
 
-        <article class="project-card">
-          <a class="project-open" href="#project-detail-dialog" data-project="school" aria-haspopup="dialog" aria-label="View project details: Tulas International School Website">
+        <article class="project-card" data-category="web-development">
+          <a class="project-open" href="#project-detail-dialog" data-project="school" aria-haspopup="dialog" aria-label="View project details: Tulasi International School">
             <div class="project-visual">
-              <img class="project-image" src="assets/projects/tulas-school-live.jpg" alt="Captured preview of the live Tulas International School website redesign" width="1920" height="1200" loading="lazy" decoding="async">
+              <img class="project-image" src="assets/projects/tulas-school-live.webp" alt="Captured preview of the live Tulas International School website redesign" width="1000" height="625" loading="lazy" decoding="async">
               <span class="visual-index">PROJECT 06</span><span class="project-art-label project-preview-label">LIVE WEBSITE PREVIEW</span><span class="visual-caption">WEBSITE REDESIGN</span>
             </div>
-            <div class="project-meta"><div><p class="project-category">WEBSITE REDESIGN</p><h3>Tulas International School</h3><p>A redesign presenting admissions, academics and campus activities in a responsive school website experience.</p></div></div>
-            <p class="project-status">Technical Assignment</p>
+            <div class="project-meta"><div><p class="project-category">WEB DEVELOPMENT</p><h3>Tulasi International School</h3><p>A school website redesign focused on presenting institutional information through a clear, accessible and responsive homepage experience.</p></div></div>
+            <p class="project-status">Website Project</p>
             <ul class="project-tags" aria-label="Project tags"><li>School Website</li><li>Responsive Redesign</li></ul>
-            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+            <span class="project-card-cta" aria-hidden="true">View details <span>↗</span></span>
           </a>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="automation">
           <a class="project-open" href="#project-detail-dialog" data-project="sheets" aria-haspopup="dialog" aria-label="View project details: Google Sheets Automation">
             <div class="project-visual project-sheets">
               <img class="project-image" src="assets/projects/sheets-automation-illustration.svg" alt="Illustrative Google Sheets automation artwork, not an application screenshot" width="800" height="500" loading="lazy" decoding="async">
-              <span class="visual-index">PROJECT 07</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">WORKFLOW AUTOMATION</span>
+              <span class="visual-index">PROJECT 07</span><span class="project-art-label">ILLUSTRATIVE ARTWORK · NOT A SCREENSHOT</span><span class="visual-caption">AUTOMATION</span>
             </div>
-            <div class="project-meta"><div><p class="project-category">WORKFLOW AUTOMATION</p><h3>Google Sheets Automation</h3><p>A no-code workflow that syncs spreadsheet data and helps trace trigger issues when records do not update as expected.</p></div></div>
-            <p class="project-status">Independent Work · 2025</p>
+            <div class="project-meta"><div><p class="project-category">AUTOMATION</p><h3>Google Sheets Data Automation</h3><p>An automation workflow connecting Google Sheets data with synchronisation and workflow monitoring.</p></div></div>
+            <p class="project-status">Project</p>
             <ul class="project-tags" aria-label="Project tags"><li>Make</li><li>Google Sheets API</li></ul>
-            <span class="project-card-cta" aria-hidden="true">Explore project <span>↗</span></span>
+            <span class="project-card-cta" aria-hidden="true">View details <span>↗</span></span>
           </a>
         </article>
       </div>
@@ -237,6 +251,8 @@
               <article class="service-item"><span class="service-number">04</span><div><h3>AI-Powered Applications</h3><p>Purpose-built applications that connect AI services to a useful, approachable interface.</p></div><span class="service-symbol">✳</span></article>
               <article class="service-item"><span class="service-number">05</span><div><h3>Voice Assistants &amp; Conversational AI</h3><p>Voice-based experiences integrating speech, AI responses and audio services.</p></div><span class="service-symbol">◈</span></article>
               <article class="service-item"><span class="service-number">06</span><div><h3>API Integration &amp; Backend Development</h3><p>Connect web experiences with APIs and supporting backend functionality.</p></div><span class="service-symbol">⌘</span></article>
+              <article class="service-item"><span class="service-number">07</span><div><h3>Business Workflow Automation</h3><p>Connect routine steps across tools with scoped no-code workflows and API integrations.</p></div><span class="service-symbol">↗</span></article>
+              <article class="service-item"><span class="service-number">08</span><div><h3>Custom Dashboards and Internal Tools</h3><p>Purpose-built views and simple tools for agreed data, reporting and everyday workflows.</p></div><span class="service-symbol">▦</span></article>
             </div>
           </div>
         </div>
@@ -248,9 +264,19 @@
       <div class="price-grid">
         <article class="price-card"><h3>Starter</h3><p class="price">₹3,000</p><p class="suit">Suitable for small businesses and individuals.</p><ul><li>One-page business website</li><li>Responsive mobile-friendly design</li><li>Basic animations</li><li>Contact information integration</li><li>WhatsApp contact button</li><li>Basic SEO setup</li></ul><a class="button button-ghost" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27m%20interested%20in%20the%20Starter%20package%20%28from%20%E2%82%B93%2C000%29.%20I%27d%20like%20to%20discuss%20my%20website%20project." target="_blank" rel="noopener" data-package="Starter">Choose This Package <span>↗</span></a></article>
         <article class="price-card featured"><span class="badge">MOST POPULAR</span><h3>Professional</h3><p class="price">₹5,000</p><p class="suit">Suitable for businesses wanting a stronger online presence.</p><ul><li>Up to five pages or agreed sections</li><li>Custom website design</li><li>Responsive development</li><li>Advanced animations and interactions</li><li>WhatsApp integration</li><li>Contact section</li><li>Basic SEO setup</li></ul><a class="button button-primary" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27m%20interested%20in%20the%20Professional%20package%20%28from%20%E2%82%B95%2C000%29.%20I%27d%20like%20to%20discuss%20my%20website%20project." target="_blank" rel="noopener" data-package="Professional">Choose This Package <span>↗</span></a></article>
-        <article class="price-card"><h3>Premium</h3><p class="price">₹8,000<small>+</small></p><p class="suit">Suitable for businesses requiring a more customised digital experience.</p><ul><li>Custom multi-page website</li><li>Advanced visual design</li><li>Sophisticated motion and interactions</li><li>Custom sections and layouts</li><li>Enhanced user experience</li><li>Additional functionality based on requirements</li></ul><a class="button button-ghost" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27m%20interested%20in%20the%20Premium%20package%20%28from%20%E2%82%B98%2C000%2B%29.%20I%27d%20like%20to%20discuss%20my%20website%20project." target="_blank" rel="noopener" data-package="Premium">Choose This Package <span>↗</span></a></article>
+        <article class="price-card"><h3>Premium</h3><p class="price">₹8,000<small>+</small></p><p class="suit">Suitable for businesses requiring a more customised digital experience.</p><ul><li>Custom multi-page website</li><li>Custom website design</li><li>Responsive development</li><li>Sophisticated motion and interactions</li><li>Custom sections and layouts</li><li>Enhanced user experience</li><li>Additional functionality based on requirements</li></ul><a class="button button-ghost" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27m%20interested%20in%20the%20Premium%20package%20%28from%20%E2%82%B98%2C000%2B%29.%20I%27d%20like%20to%20discuss%20my%20website%20project." target="_blank" rel="noopener" data-package="Premium">Choose This Package <span>↗</span></a></article>
       </div>
-      <p class="price-note">Final pricing depends on project scope, content requirements and additional functionality. Domain, hosting and paid third-party services may be charged separately.</p>
+      <aside class="pricing-scope" aria-labelledby="pricing-scope-title">
+        <h3 id="pricing-scope-title">Package scope &amp; exclusions</h3>
+        <ul class="pricing-scope-grid">
+          <li><strong>Pages &amp; responsive design</strong><span>Starter covers one page; Professional covers up to five; Premium page count is agreed in scope. Responsive development is included.</span></li>
+          <li><strong>Content and assets</strong><span>Final copy, images and brand assets are agreed during discovery. Content creation is included only when stated in the quote.</span></li>
+          <li><strong>Revision limits</strong><span>Included revision rounds are listed in the written scope. Requests beyond them or outside scope are quoted separately.</span></li>
+          <li><strong>Domain, hosting &amp; services</strong><span>Domain, hosting and paid third-party services are excluded; their charges are separate unless quoted.</span></li>
+          <li><strong>Maintenance</strong><span>Ongoing maintenance, updates and support are not included unless separately scoped.</span></li>
+          <li><strong>Additional functionality</strong><span>Features beyond the package list are reviewed and priced separately before work begins.</span></li>
+        </ul>
+      </aside>
       <aside class="custom-quote">
         <p class="eyebrow">AI &amp; SOFTWARE PROJECTS</p>
         <h3>Quoted for your requirements.</h3>
@@ -273,12 +299,28 @@
 
     <section class="process-section section-shell section-pad" id="process">
       <p class="eyebrow">06 / HOW WE WORK</p>
-      <h2>Clear process.<br><span class="muted">No creative guesswork.</span></h2>
-      <div class="process-grid">
-        <article><span>01</span><h3>Discover</h3><p>Understand the business, target audience, goals and requirements.</p></article>
-        <article><span>02</span><h3>Design</h3><p>Create the visual direction, layout and user experience.</p></article>
-        <article><span>03</span><h3>Develop</h3><p>Build the responsive website and implement interactions.</p></article>
-        <article><span>04</span><h3>Launch</h3><p>Test, refine and deploy the website.</p></article>
+      <h2>Clear process.<br><span class="muted">Right-sized for the work.</span></h2>
+      <div class="workflow-block" aria-labelledby="website-workflow-title">
+        <h3 class="workflow-title" id="website-workflow-title">Website development</h3>
+        <p class="workflow-description">Website packages follow a focused design-and-build path, with pages and deliverables agreed before work starts.</p>
+        <div class="process-grid">
+          <article><span>01</span><h4>Discover</h4><p>Understand the business, audience, goals and website requirements.</p></article>
+          <article><span>02</span><h4>Design</h4><p>Set the visual direction, page structure and user experience.</p></article>
+          <article><span>03</span><h4>Develop</h4><p>Build the responsive website and agreed interactions.</p></article>
+          <article><span>04</span><h4>Launch</h4><p>Test the agreed scope and deploy to the agreed hosting.</p></article>
+        </div>
+      </div>
+      <div class="workflow-block" aria-labelledby="software-workflow-title">
+        <h3 class="workflow-title" id="software-workflow-title">AI &amp; software projects</h3>
+        <p class="workflow-description">These projects are scoped separately around requirements, technical dependencies, infrastructure, API costs and complexity.</p>
+        <div class="process-grid ai-workflow-grid">
+          <article><span>01</span><h4>Requirements</h4><p>Define users, outcomes, inputs and constraints.</p></article>
+          <article><span>02</span><h4>Technical Planning</h4><p>Review integrations, infrastructure and service costs.</p></article>
+          <article><span>03</span><h4>Prototype</h4><p>Validate a focused workflow before expanding scope.</p></article>
+          <article><span>04</span><h4>Integration</h4><p>Connect the agreed interfaces, APIs and services.</p></article>
+          <article><span>05</span><h4>Testing</h4><p>Check expected behavior and agreed edge cases.</p></article>
+          <article><span>06</span><h4>Deployment</h4><p>Release to an agreed environment with required access.</p></article>
+        </div>
       </div>
     </section>
 
@@ -305,7 +347,7 @@
           <label>FULL NAME *<input name="name" required autocomplete="name"></label>
           <label>EMAIL ADDRESS *<input name="email" type="email" required autocomplete="email"></label>
           <label>BUSINESS NAME<input name="business" autocomplete="organization"></label>
-          <label>PROJECT TYPE *<select name="type" required><option>Business Website</option><option>Landing Page</option><option>Website Redesign</option><option>AI Application</option><option>AI Voice Assistant</option><option>API / Backend Development</option><option>Custom Software</option><option>Other</option></select></label>
+          <label>PROJECT TYPE *<select name="type" required><option>Business Website</option><option>Landing Page</option><option>Website Redesign</option><option>AI Application</option><option>AI Voice Assistant</option><option>API / Backend Development</option><option>Data Dashboard</option><option>Automation</option><option>Custom Software</option><option>Other</option></select></label>
           <label class="full">WEBSITE BUDGET (OPTIONAL)<select name="budget"><option>Not decided yet</option><option>₹3,000–₹5,000</option><option>₹5,000–₹8,000</option><option>₹8,000–₹15,000</option><option>₹15,000+</option><option>Custom quote</option></select></label>
           <p class="form-note">AI and software projects are quoted separately based on requirements, infrastructure, API costs and complexity.</p>
           <label class="full">PROJECT DESCRIPTION *<textarea name="message" required minlength="10" placeholder="Tell us about your business and what you need"></textarea></label>
@@ -321,7 +363,7 @@
   <footer class="site-footer section-shell">
     <div class="footer-grid">
       <div>
-        <img class="footer-logo" src="file_00000000415882118087fab5d2471753.png" alt="AbhystraX">
+        <img class="footer-logo" src="assets/brand/abhystrax-logo.webp" alt="AbhystraX" width="840" height="473">
         <p>Digital Experiences Beyond the Ordinary.</p>
       </div>
       <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
@@ -331,14 +373,14 @@
   </footer>
 
   <a class="wa-float" href="https://wa.me/917287854773?text=Hi%20AbhystraX%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" aria-label="Chat with AbhystraX on WhatsApp">
-    <img class="wa-icon" src="file_0000000015ec82118075bb600863b333.png" alt="WhatsApp">
+    <img class="wa-icon" src="assets/brand/whatsapp-icon.webp" alt="WhatsApp" width="256" height="256">
   </a>
 
   <dialog class="site-dialog project-dialog" id="project-detail-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-description">
     <button class="dialog-close" type="button" aria-label="Close project details" data-dialog-close autofocus>×</button>
     <div class="project-dialog-layout">
       <div class="project-dialog-media">
-        <img id="project-dialog-image" src="" alt="" width="800" height="500">
+        <img id="project-dialog-image" alt="" width="800" height="500">
         <p id="project-dialog-image-note" class="project-dialog-image-note"></p>
       </div>
       <div class="project-dialog-copy">
@@ -358,7 +400,7 @@
   <dialog class="site-dialog logo-dialog" id="logo-preview-dialog" aria-labelledby="logo-preview-title">
     <button class="dialog-close" type="button" aria-label="Close logo preview" data-dialog-close autofocus>×</button>
     <div class="logo-preview-content">
-      <div class="logo-preview-art"><img src="file_00000000415882118087fab5d2471753.png" alt="AbhystraX logo" class="logo-preview-image"></div>
+      <div class="logo-preview-art"><img src="assets/brand/abhystrax-logo.webp" alt="AbhystraX logo" class="logo-preview-image" width="840" height="473"></div>
       <h2 id="logo-preview-title">AbhystraX</h2>
       <p>Digital Experiences Beyond the Ordinary.</p>
     </div>

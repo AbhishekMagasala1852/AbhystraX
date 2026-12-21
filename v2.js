@@ -27,16 +27,71 @@
   });
 
   const projectDestinations = {
-    jarvis: { label: "Visit JARVIS", url: "https://monumental-kheer-a300ea.netlify.app/" },
+    jarvis: { label: "Visit Live Project", url: "https://monumental-kheer-a300ea.netlify.app/" },
     fingerprint: {
-      label: "Open Fingerprint App",
+      label: "Open Application",
       url: "https://fingerprintquality-mfgnpkey2snxaluce8n2ev.streamlit.app/",
       note: "The Streamlit app may ask you to sign in."
     },
     maya: { label: "Watch MAYA demo", url: "https://www.loom.com/share/3cab9bec0514461d9613c466c4ae9ffe" },
-    portfolio: { label: "Visit personal portfolio", url: "https://portfolio-of-abhishek-mu.vercel.app/" },
-    school: { label: "Visit school project", url: "https://tis-homepage-redesign-one.vercel.app/" }
+    portfolio: { label: "Visit Website", url: "https://portfolio-of-abhishek-mu.vercel.app/" },
+    school: { label: "Visit Website", url: "https://tis-homepage-redesign-one.vercel.app/" }
   };
+
+  const filterButtons = [...document.querySelectorAll("[data-project-filter]")];
+  const projectCards = [...document.querySelectorAll(".project-card[data-category]")];
+  const filterStatus = document.getElementById("project-filter-status");
+  const filterLabels = {
+    all: "all",
+    "web-development": "Web Development",
+    "ai-voice": "AI & Voice",
+    "computer-vision": "Computer Vision",
+    "data-analytics": "Data & Analytics",
+    automation: "Automation"
+  };
+  const reduceFilterMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let filterRun = 0;
+  filterButtons.forEach(button => button.addEventListener("click", () => {
+    const filter = button.dataset.projectFilter;
+    const run = ++filterRun;
+    filterButtons.forEach(item => {
+      const active = item === button;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+
+    let visibleCount = 0;
+    projectCards.forEach(card => {
+      const visible = filter === "all" || card.dataset.category === filter;
+      const projectLink = card.querySelector(".project-open");
+      if (visible) {
+        visibleCount++;
+        card.hidden = false;
+        card.inert = false;
+        card.removeAttribute("aria-hidden");
+        projectLink.tabIndex = 0;
+        requestAnimationFrame(() => {
+          if (run === filterRun) card.classList.remove("is-filtered-out");
+        });
+      } else {
+        card.classList.add("is-filtered-out");
+        card.inert = true;
+        card.setAttribute("aria-hidden", "true");
+        projectLink.tabIndex = -1;
+        if (card.contains(document.activeElement)) button.focus();
+        window.setTimeout(() => {
+          if (run === filterRun) card.hidden = true;
+        }, reduceFilterMotion ? 0 : 240);
+      }
+    });
+
+    if (filterStatus) {
+      const label = filterLabels[filter] || filterLabels.all;
+      filterStatus.textContent = filter === "all"
+        ? `Showing all ${visibleCount} projects.`
+        : `Showing ${visibleCount} ${label} project${visibleCount === 1 ? "" : "s"}.`;
+    }
+  }));
 
   const setupDialog = dialog => {
     if (!dialog || typeof dialog.showModal !== "function") return () => {};
