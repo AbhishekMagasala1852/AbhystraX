@@ -44,5 +44,5 @@
 
   // Pause looping decorative animations while offscreen
   const ps = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle("paused", !en.isIntersecting)));
-  document.querySelectorAll(".hero,.studio-art").forEach(el => ps.observe(el));
+  document.querySelectorAll(".hero,.previous-hero,.studio-art").forEach(el => ps.observe(el));
 })();

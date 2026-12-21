@@ -16,6 +16,23 @@
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
+/* Resume the original hero's staggered copy and orbit when it scrolls into view. */
+.previous-hero-copy>*{animation:previous-rise .7s cubic-bezier(.2,.8,.2,1) .45s backwards}
+.previous-hero-copy>:nth-child(2){animation-delay:.53s}
+.previous-hero-copy>:nth-child(3){animation-delay:.61s}
+.previous-hero-copy>:nth-child(4){animation-delay:.69s}
+.previous-hero-copy>:nth-child(5){animation-delay:.77s}
+.previous-hero-art{animation:previous-art-reveal 1s ease .5s backwards}
+.previous-hero .orbit-one{--r:-25deg}
+.previous-hero .orbit-two{--r:48deg}
+.previous-hero .orbit-three{--r:-65deg}
+.previous-hero .art-orbit{transform:rotate(var(--r));animation:previous-spin 65s linear infinite;will-change:transform}
+.previous-hero .art-core{animation:previous-float-core 3.5s ease-in-out infinite}
+@keyframes previous-rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes previous-art-reveal{from{opacity:0}}
+@keyframes previous-spin{to{transform:rotate(calc(var(--r) + 360deg))}}
+@keyframes previous-float-core{0%,100%{transform:rotate(-20deg)}50%{transform:translateY(-12px) rotate(-20deg)}}
+
 .studio-planet{animation:floatPlanet 4s ease-in-out infinite}
 @keyframes floatPlanet{50%{transform:translateY(-10px)}}
 .paused,.paused *{animation-play-state:paused!important}
@@ -26,11 +43,13 @@
 
 @media(max-width:650px){
   .marquee-group{gap:1.6rem;padding-right:1.6rem}
-  .studio-planet{animation:none;will-change:auto}
+  .previous-hero .art-orbit,.previous-hero .art-core,.studio-planet{animation:none;will-change:auto}
+  .previous-hero .art-orbit{transform:rotate(var(--r))}
   .cursor-glow{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
   .marquee-track,.brand-emblem::before,.brand-emblem::after{animation:none}
+  .previous-hero-copy>*,.previous-hero-art,.previous-hero .art-orbit,.previous-hero .art-core{animation:none}
 }
