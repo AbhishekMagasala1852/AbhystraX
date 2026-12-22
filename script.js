@@ -1,12 +1,20 @@
 (() => {
-  const hero = document.getElementById("home");
+  const root = document.documentElement;
+  document.body.classList.add("is-loaded");
+  const loader = document.getElementById("intro-loader");
+  if (!loader || !root.classList.contains("intro-playing")) {
+    if (loader) loader.remove();
+    root.classList.remove("intro-playing");
+    return;
+  }
+
   const canvas = document.getElementById("hero-canvas");
   const context = canvas && canvas.getContext("2d");
-  document.body.classList.add("is-loaded");
-  if (!hero || !canvas || !context) return;
-
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(pointer: fine)");
+  const pageElements = [...document.querySelectorAll(".site-header,main,.site-footer,.wa-float,dialog")];
+  const previousInert = pageElements.map(element => element.inert);
+  pageElements.forEach(element => { element.inert = true; });
   const rings = [
     { radius: .72, height: .19, angle: -.22, speed: .00012, opacity: .48, color: "#7b2ff7" },
     { radius: .86, height: .22, angle: .5, speed: -.00009, opacity: .34, color: "#ff2fd6" },
@@ -14,7 +22,8 @@
     { radius: .62, height: .27, angle: .96, speed: -.00015, opacity: .42, color: "#b185ff" },
   ];
   let reducedMotion = motionPreference.matches;
-  let introPlayed = false;
+  let finished = false;
+  let finishTimer = 0;
   let width = 1;
   let height = 1;
   let pixelRatio = 1;
@@ -22,7 +31,6 @@
   let orbiters = [];
   let frameId = 0;
   let resizeTimer = 0;
-  let inView = true;
   let startTime = performance.now();
   let pointerX = 0;
   let pointerY = 0;
@@ -53,7 +61,7 @@
   };
 
   const resize = () => {
-    const bounds = hero.getBoundingClientRect();
+    const bounds = loader.getBoundingClientRect();
     width = Math.max(1, bounds.width);
     height = Math.max(1, bounds.height);
     pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -170,76 +178,90 @@
 
   const animate = timestamp => {
     frameId = 0;
-    if (document.hidden || !inView || reducedMotion) return;
+    if (finished || document.hidden || reducedMotion) return;
     draw(timestamp);
     frameId = requestAnimationFrame(animate);
   };
 
   const start = () => {
-    if (!frameId && !document.hidden && inView && !reducedMotion) {
+    if (!finished && !frameId && !document.hidden && !reducedMotion) {
       frameId = requestAnimationFrame(animate);
     }
   };
 
-  const setReducedMotion = () => {
+  const finishForReducedMotion = () => {
     reducedMotion = motionPreference.matches;
     if (reducedMotion) {
-      hero.classList.remove("is-animating");
       stop();
-      draw(startTime);
-    } else {
-      startTime = performance.now();
-      if (!introPlayed) {
-        hero.classList.add("is-animating");
-        introPlayed = true;
-      }
-      start();
+      finishIntro();
     }
   };
-
-  hero.querySelectorAll(".hero-wordmark-letter").forEach((letter, index) => {
-    letter.style.setProperty("--letter-delay", `${.55 + index * .06}s`);
-  });
-  resize();
-  if (!reducedMotion) {
-    hero.classList.add("is-animating");
-    introPlayed = true;
-  }
-  else draw(startTime);
-
-  if ("IntersectionObserver" in window) {
-    // Stop painting once the hero leaves view; restart when it returns.
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView) start();
-      else stop();
-    }, { threshold: .05 });
-    observer.observe(hero);
-  }
-
-  if (motionPreference.addEventListener) motionPreference.addEventListener("change", setReducedMotion);
-  else motionPreference.addListener(setReducedMotion);
-  document.addEventListener("visibilitychange", () => {
+  const handleVisibilityChange = () => {
     if (document.hidden) stop();
     else start();
-  });
-  window.addEventListener("resize", () => {
+  };
+  const handleResize = () => {
     clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(resize, 120);
-  }, { passive: true });
+  };
+  const handlePointerMove = event => {
+    if (reducedMotion) return;
+    const bounds = loader.getBoundingClientRect();
+    pointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 18;
+    pointerY = ((event.clientY - bounds.top) / bounds.height - .5) * 14;
+  };
+  const handlePointerLeave = () => {
+    pointerX = 0;
+    pointerY = 0;
+  };
+  const handleLogoAnimationEnd = event => {
+    if (event.animationName === "x-reveal") finishIntro();
+  };
+  const finishIntro = () => {
+    if (finished) return;
+    finished = true;
+    window.clearTimeout(finishTimer);
+    window.clearTimeout(resizeTimer);
+    stop();
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+    window.removeEventListener("resize", handleResize);
+    if (finePointer.matches) {
+      loader.removeEventListener("pointermove", handlePointerMove);
+      loader.removeEventListener("pointerleave", handlePointerLeave);
+    }
+    if (motionPreference.removeEventListener) motionPreference.removeEventListener("change", finishForReducedMotion);
+    else motionPreference.removeListener(finishForReducedMotion);
+    const logoX = loader.querySelector(".hero-wordmark-x");
+    if (logoX) logoX.removeEventListener("animationend", handleLogoAnimationEnd);
+    pageElements.forEach((element, index) => { element.inert = previousInert[index]; });
+    root.classList.remove("intro-playing");
+    const removeLoader = event => {
+      if (event.target !== loader || event.propertyName !== "opacity") return;
+      loader.removeEventListener("transitionend", removeLoader);
+      loader.remove();
+    };
+    loader.addEventListener("transitionend", removeLoader);
+  };
+
+  loader.querySelectorAll(".hero-wordmark-letter").forEach((letter, index) => {
+    letter.style.setProperty("--letter-delay", `${.55 + index * .06}s`);
+  });
+  const logoX = loader.querySelector(".hero-wordmark-x");
+  if (logoX) logoX.addEventListener("animationend", handleLogoAnimationEnd);
+  finishTimer = window.setTimeout(finishIntro, 3200);
+  if (motionPreference.addEventListener) motionPreference.addEventListener("change", finishForReducedMotion);
+  else motionPreference.addListener(finishForReducedMotion);
+
+  if (!canvas || !context) return;
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+  window.addEventListener("resize", handleResize, { passive: true });
 
   if (finePointer.matches) {
-    hero.addEventListener("pointermove", event => {
-      if (reducedMotion) return;
-      const bounds = hero.getBoundingClientRect();
-      pointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 18;
-      pointerY = ((event.clientY - bounds.top) / bounds.height - .5) * 14;
-    }, { passive: true });
-    hero.addEventListener("pointerleave", () => {
-      pointerX = 0;
-      pointerY = 0;
-    }, { passive: true });
+    loader.addEventListener("pointermove", handlePointerMove, { passive: true });
+    loader.addEventListener("pointerleave", handlePointerLeave, { passive: true });
   }
 
-  start();
+  resize();
+  if (reducedMotion) finishIntro();
+  else start();
 })();
