@@ -14,6 +14,7 @@
     { radius: .62, height: .27, angle: .96, speed: -.00015, opacity: .42, color: "#b185ff" },
   ];
   let reducedMotion = motionPreference.matches;
+  let introPlayed = false;
   let width = 1;
   let height = 1;
   let pixelRatio = 1;
@@ -188,41 +189,23 @@
       draw(startTime);
     } else {
       startTime = performance.now();
-      hero.classList.add("is-animating");
+      if (!introPlayed) {
+        hero.classList.add("is-animating");
+        introPlayed = true;
+      }
       start();
     }
   };
 
   hero.querySelectorAll(".hero-wordmark-letter").forEach((letter, index) => {
-    letter.style.setProperty("--letter-delay", `${1.5 + index * .075}s`);
+    letter.style.setProperty("--letter-delay", `${.55 + index * .06}s`);
   });
   resize();
-  if (!reducedMotion) hero.classList.add("is-animating");
-  else draw(startTime);
-
-  window.addEventListener("pageshow", event => {
-    if (!event.persisted) return;
-    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
-
-    const root = document.documentElement;
-    const previousScrollBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = "auto";
-    window.scrollTo(0, 0);
-    root.style.scrollBehavior = previousScrollBehavior;
-
-    stop();
-    inView = true;
-    startTime = performance.now();
-    reducedMotion = motionPreference.matches;
-    hero.classList.remove("is-animating");
-    void hero.offsetWidth;
-    if (reducedMotion) {
-      draw(startTime);
-      return;
-    }
+  if (!reducedMotion) {
     hero.classList.add("is-animating");
-    start();
-  });
+    introPlayed = true;
+  }
+  else draw(startTime);
 
   if ("IntersectionObserver" in window) {
     // Stop painting once the hero leaves view; restart when it returns.

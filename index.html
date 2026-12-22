@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=20261222-scroll-cue-desktop-fix">
+  <link rel="stylesheet" href="style.css?v=20261222-agenthud-launch-v2">
   <link rel="stylesheet" href="cinematic.css">
   <link rel="stylesheet" href="v2.css?v=20261221">
   <link rel="icon" type="image/webp" href="assets/brand/abhystrax-logo.webp">
@@ -41,7 +41,7 @@
   <meta name="twitter:image" content="https://abhystrax.vercel.app/assets/brand/abhystrax-logo.webp">
   <script defer src="main.js"></script>
   <script defer src="v2.js?v=20261221"></script>
-  <script defer src="script.js?v=20261222-reload-intro"></script>
+  <script defer src="script.js?v=20261222-agenthud-launch"></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -83,26 +83,101 @@
       </div>
 
       <div class="hero-copy">
-        <p class="hero-kicker"><span class="status-dot"></span> INDEPENDENT CREATIVE &amp; AI STUDIO</p>
-        <h1 class="hero-wordmark" aria-label="AbhystraX">
-          <span class="hero-wordmark-letter hero-wordmark-a" aria-hidden="true">A</span>
-          <span class="hero-wordmark-letter" aria-hidden="true">B</span>
-          <span class="hero-wordmark-letter" aria-hidden="true">H</span>
-          <span class="hero-wordmark-letter" aria-hidden="true">Y</span>
-          <span class="hero-wordmark-letter" aria-hidden="true">S</span>
+        <p class="hero-kicker"><span class="status-dot"></span> HOPLITE MAC APP <span class="agenthud-kicker-divider">/</span> FEATURE LAUNCH</p>
+        <h1 class="hero-wordmark hero-wordmark-agenthud" aria-label="AgentHud">
+          <span class="hero-wordmark-letter" aria-hidden="true">A</span>
+          <span class="hero-wordmark-letter" aria-hidden="true">G</span>
+          <span class="hero-wordmark-letter" aria-hidden="true">E</span>
+          <span class="hero-wordmark-letter" aria-hidden="true">N</span>
           <span class="hero-wordmark-letter" aria-hidden="true">T</span>
-          <span class="hero-wordmark-letter" aria-hidden="true">R</span>
-          <span class="hero-wordmark-letter hero-wordmark-a" aria-hidden="true">A</span>
-          <span class="hero-wordmark-x" aria-hidden="true">X</span>
+          <span class="hero-wordmark-letter agenthud-wordmark-accent" aria-hidden="true">H</span>
+          <span class="hero-wordmark-letter agenthud-wordmark-accent" aria-hidden="true">U</span>
+          <span class="hero-wordmark-letter agenthud-wordmark-accent" aria-hidden="true">D</span>
         </h1>
-        <p class="hero-position">CREATIVE DEVELOPMENT <span>×</span> AI SOLUTIONS</p>
-        <p class="hero-tagline">Digital Experiences Beyond the Ordinary.</p>
-        <p class="hero-description">We design distinctive websites and practical AI-powered software that help businesses move forward.</p>
+        <p class="hero-position">LOCAL MAC <span>→</span> CLOUD HANDOFF</p>
+        <svg class="agenthud-motion-scene" viewBox="0 0 900 340" role="img" aria-labelledby="agenthud-scene-title agenthud-scene-description">
+          <title id="agenthud-scene-title">AgentHud moves active agents from the Hoplite Mac app to the cloud</title>
+          <desc id="agenthud-scene-description">A laptop closes as three glowing agent signals travel from the Hoplite app into a cloud workspace.</desc>
+          <defs>
+            <linearGradient id="agenthud-screen-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#181a35"/>
+              <stop offset="1" stop-color="#080914"/>
+            </linearGradient>
+            <linearGradient id="agenthud-metal-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e7e9f8" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#777b9c" stop-opacity=".45"/>
+            </linearGradient>
+            <linearGradient id="agenthud-flow-gradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#7b2ff7"/>
+              <stop offset=".55" stop-color="#ff2fd6"/>
+              <stop offset="1" stop-color="#00d4ff"/>
+            </linearGradient>
+            <filter id="agenthud-glow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path class="agenthud-handoff-route" d="M500 155 C570 155 598 112 670 112"/>
+          <g class="agenthud-cloud">
+            <path class="agenthud-cloud-shape" d="M682 157c-23 0-40-17-40-39 0-21 16-38 37-40 8-29 31-47 60-45 29 1 50 22 53 49 25 1 44 20 44 44 0 24-19 42-45 42h-109z"/>
+            <text class="agenthud-cloud-title" x="685" y="106">HOPLITE CLOUD</text>
+            <g class="agenthud-cloud-status">
+              <circle cx="692" cy="128" r="4"/>
+              <text x="704" y="132">AGENTS IN MOTION</text>
+            </g>
+            <circle class="agenthud-cloud-core" cx="746" cy="70" r="10"/>
+            <circle class="agenthud-cloud-core agenthud-cloud-core-two" cx="770" cy="70" r="5"/>
+          </g>
+          <g class="agenthud-laptop">
+            <g class="agenthud-laptop-lid">
+              <rect x="88" y="26" width="476" height="270" rx="17"/>
+              <rect class="agenthud-screen" x="101" y="39" width="450" height="244" rx="9"/>
+              <circle class="agenthud-camera" cx="326" cy="32" r="2.5"/>
+              <text class="agenthud-app-brand" x="126" y="72">HOPLITE MAC APP</text>
+              <text class="agenthud-app-name" x="126" y="112">AgentHud</text>
+              <text class="agenthud-app-caption" x="126" y="132">YOUR AGENTS ARE WORKING</text>
+              <g class="agenthud-task-row">
+                <rect x="126" y="151" width="400" height="31" rx="7"/>
+                <circle cx="145" cy="166" r="4"/>
+                <text x="160" y="170">BUILD AGENT</text>
+                <text class="agenthud-task-state" x="476" y="170">ACTIVE</text>
+              </g>
+              <g class="agenthud-task-row agenthud-task-row-two">
+                <rect x="126" y="190" width="400" height="31" rx="7"/>
+                <circle cx="145" cy="205" r="4"/>
+                <text x="160" y="209">RESEARCH AGENT</text>
+                <text class="agenthud-task-state" x="476" y="209">ACTIVE</text>
+              </g>
+              <g class="agenthud-task-row agenthud-task-row-three">
+                <rect x="126" y="229" width="400" height="31" rx="7"/>
+                <circle cx="145" cy="244" r="4"/>
+                <text x="160" y="248">WORKFLOW AGENT</text>
+                <text class="agenthud-task-state" x="476" y="248">ACTIVE</text>
+              </g>
+            </g>
+            <path class="agenthud-laptop-base" d="M88 298h476l48 24c5 3 3 8-5 8H45c-8 0-10-5-5-8l48-24z"/>
+            <path class="agenthud-laptop-trackpad" d="M260 302h132l10 15H250z"/>
+          </g>
+          <g class="agenthud-packets" filter="url(#agenthud-glow)">
+            <circle class="agenthud-packet agenthud-packet-one" cx="445" cy="166" r="6">
+              <animateMotion begin="2.8s" dur="1.65s" fill="freeze" path="M0 0 C85 -8 140 -55 276 -55"/>
+            </circle>
+            <circle class="agenthud-packet agenthud-packet-two" cx="458" cy="205" r="5">
+              <animateMotion begin="3.05s" dur="1.5s" fill="freeze" path="M0 0 C75 -18 140 -62 265 -93"/>
+            </circle>
+            <circle class="agenthud-packet agenthud-packet-three" cx="420" cy="242" r="4">
+              <animateMotion begin="3.3s" dur="1.4s" fill="freeze" path="M0 0 C85 -42 160 -90 303 -130"/>
+            </circle>
+          </g>
+          <text class="agenthud-scene-caption" x="120" y="330">CLOSE YOUR MAC. PICK UP ANYWHERE.</text>
+        </svg>
+        <p class="hero-tagline">Close your Mac. Your agents keep moving.</p>
+        <p class="hero-description">AgentHud hands active agents from the Hoplite Mac app to the cloud, so work can continue when you step away.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#previous-home">Explore <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="#previous-home">Explore the Studio <span aria-hidden="true">↓</span></a>
           <a class="button button-ghost" href="#contact">Start a Project <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="hero-footnote">DESIGN <span>·</span> CODE <span>·</span> MOTION</p>
+        <p class="hero-footnote">MAC <span>·</span> CLOUD <span>·</span> KEEP MOVING</p>
       </div>
       <a class="hero-scroll-cue" href="#previous-home" aria-label="Scroll down to see the rest of the site">
         <span class="hero-scroll-cue-icon" aria-hidden="true">↓</span>
