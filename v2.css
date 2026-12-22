@@ -325,6 +325,11 @@ body.is-loaded .wa-float::after { animation: wa-pulse 2.4s ease-out 2.5s infinit
   object-fit: cover;
   transition: transform .6s cubic-bezier(.2,.8,.2,1);
 }
+.project-picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
 .work-section .project-visual::after {
   position: absolute;
   inset: 0;
