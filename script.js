@@ -214,8 +214,8 @@
     pointerX = 0;
     pointerY = 0;
   };
-  const handleLogoAnimationEnd = event => {
-    if (event.animationName === "x-reveal") finishIntro();
+  const handleCopyAnimationEnd = event => {
+    if (event.animationName === "intro-copy-reveal") finishIntro();
   };
   const finishIntro = () => {
     if (finished) return;
@@ -231,8 +231,8 @@
     }
     if (motionPreference.removeEventListener) motionPreference.removeEventListener("change", finishForReducedMotion);
     else motionPreference.removeListener(finishForReducedMotion);
-    const logoX = loader.querySelector(".hero-wordmark-x");
-    if (logoX) logoX.removeEventListener("animationend", handleLogoAnimationEnd);
+    const introNote = loader.querySelector(".intro-note");
+    if (introNote) introNote.removeEventListener("animationend", handleCopyAnimationEnd);
     pageElements.forEach((element, index) => { element.inert = previousInert[index]; });
     root.classList.remove("intro-playing");
     const removeLoader = event => {
@@ -246,9 +246,9 @@
   loader.querySelectorAll(".hero-wordmark-letter").forEach((letter, index) => {
     letter.style.setProperty("--letter-delay", `${.55 + index * .06}s`);
   });
-  const logoX = loader.querySelector(".hero-wordmark-x");
-  if (logoX) logoX.addEventListener("animationend", handleLogoAnimationEnd);
-  finishTimer = window.setTimeout(finishIntro, 3200);
+  const introNote = loader.querySelector(".intro-note");
+  if (introNote) introNote.addEventListener("animationend", handleCopyAnimationEnd);
+  finishTimer = window.setTimeout(finishIntro, 5000);
   if (motionPreference.addEventListener) motionPreference.addEventListener("change", finishForReducedMotion);
   else motionPreference.addListener(finishForReducedMotion);
 
